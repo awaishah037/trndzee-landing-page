@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f5f0e6;
+  --surface: #ffffff;
+  --surface-muted: #eceae5;
+  --ink: #151614;
+  --muted: #5e5b55;
+  --border: #d8d0c2;
+  --border-strong: #cfc9be;
+  /* Brand primary: warm professional green (not semantic error red) */
+  --accent: #7cb342;
+  --lime: #7cb342;
+  --yellow: #aed581;
+  --lavender: #689f38;
+  --peach: #9ccc65;
+  --foreground: var(--ink);
+  --radius-control: 9px;
+  --radius-image: 10px;
+  --radius-card: 12px;
+  --radius-message: 10px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+body {
+  background: var(--background);
+  color: var(--ink);
+  font-family: var(--font-body), "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, white);
+  color: var(--ink);
+}
+
+@keyframes trending-gradient-shift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@keyframes watch-top-glow-breathe {
+  0%, 100% { opacity: 0.65; transform: scaleX(0.88); }
+  50% { opacity: 1; transform: scaleX(1.08); }
+}
+
+.watch-top-glow {
+  transform-origin: top center;
+  animation: watch-top-glow-breathe 7s ease-in-out infinite;
+}
+
+.trending-gradient-text {
+  margin-bottom: -0.12em;
+  padding-bottom: 0.12em;
+  background: linear-gradient(90deg, #e8f5d8 0%, var(--lime) 48%, var(--peach) 100%);
+  background-size: 220% 100%;
+  background-position: 0% 50%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: trending-gradient-shift 7s ease-in-out infinite alternate;
+}
+
+.watch-video-cta {
+  position: relative;
+  overflow: hidden;
+  transition: transform 300ms ease, box-shadow 300ms ease;
+}
+
+.watch-video-cta::before {
+  content: "";
+  position: absolute;
+  inset: -40% auto -40% -35%;
+  width: 24%;
+  transform: skewX(-18deg) translateX(-250%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.92), transparent);
+  transition: transform 650ms ease;
+}
+
+.watch-video-cta:hover {
+  transform: scale(1.055);
+  box-shadow: 0 14px 36px rgba(255, 255, 255, 0.14);
+}
+
+.watch-video-cta:hover::before {
+  transform: skewX(-18deg) translateX(850%);
+}
+
+.watch-video-cta:active { transform: scale(1.01); }
+
+@media (prefers-reduced-motion: reduce) {
+  .trending-gradient-text { animation: none; }
+  .watch-top-glow { animation: none; }
+  .watch-video-cta,
+  .watch-video-cta::before { transition: none; }
+}
