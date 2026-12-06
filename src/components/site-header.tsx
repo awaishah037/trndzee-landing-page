@@ -10,9 +10,12 @@ import { categories } from "@/lib/articles";
 
 type SiteHeaderProps = {
   active?: string;
+  dark?: boolean;
+  /** Legacy prop from the old Watch Now funnel; no longer rendered. */
+  watchHref?: string;
 };
 
-export function SiteHeader({ active }: SiteHeaderProps) {
+export function SiteHeader({ active, dark = false }: SiteHeaderProps) {
   const isAdmin = useAdminSession();
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -27,7 +30,13 @@ export function SiteHeader({ active }: SiteHeaderProps) {
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-black/10 bg-[var(--background)]/95 backdrop-blur-lg">
+    <header
+      className={`sticky top-0 z-50 border-b backdrop-blur-lg ${
+        dark
+          ? "border-white/10 bg-[#101110]/95 text-white"
+          : "border-black/10 bg-[var(--background)]/95"
+      }`}
+    >
       <div className="mx-auto flex h-[68px] w-full max-w-6xl items-center justify-between px-5 sm:h-[72px] sm:px-8">
         <Link
           href="/"
@@ -35,7 +44,11 @@ export function SiteHeader({ active }: SiteHeaderProps) {
           aria-label="Trendzee home"
         >
           <Image
-            src="/brand/trendzee-logo-transparent.png"
+            src={
+              dark
+                ? "/brand/trendzee-logo-white.png"
+                : "/brand/trendzee-logo-transparent.png"
+            }
             alt="Trendzee"
             fill
             priority
@@ -89,7 +102,11 @@ export function SiteHeader({ active }: SiteHeaderProps) {
         <nav
           id="mobile-menu"
           aria-label="Mobile navigation"
-          className="border-t border-black/10 bg-[var(--background)] px-5 py-4 lg:hidden"
+          className={`border-t px-5 py-4 lg:hidden ${
+            dark
+              ? "border-white/10 bg-[#101110]"
+              : "border-black/10 bg-[var(--background)]"
+          }`}
         >
           <div className="mx-auto grid max-w-6xl gap-2">
             {links.map((link) => (
