@@ -11,10 +11,17 @@ export function buildContentSecurityPolicy(nonce: string): string {
     ...(supabaseUrl ? [supabaseUrl, supabaseUrl.replace(/^https:/, "wss:")] : []),
   ].join(" ");
 
+  // Adsterra ad units (stories.trendzee.info). Scripts themselves are
+  // trusted via the per-request nonce + strict-dynamic; the host list
+  // covers older browsers and the frame/img/connect loads the units make.
+  const adOrigins =
+    "https://abscloud.org https://*.abscloud.org https://bauval.org https://*.bauval.org";
+
   const scriptSrc = [
     "'self'",
     `'nonce-${nonce}'`,
     "'strict-dynamic'",
+    adOrigins,
     ...(isDev ? ["'unsafe-eval'"] : []),
   ].join(" ");
 
@@ -22,16 +29,16 @@ export function buildContentSecurityPolicy(nonce: string): string {
     "default-src 'self'",
     `script-src ${scriptSrc}`,
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' blob: data: https://*.supabase.co https://images.unsplash.com",
+    `img-src 'self' blob: data: https://*.supabase.co https://images.unsplash.com ${adOrigins}`,
     "font-src 'self'",
-    `connect-src 'self' ${supabaseOrigins}`,
+    `connect-src 'self' ${supabaseOrigins} ${adOrigins}`,
     "media-src 'self'",
     "worker-src 'self' blob:",
     "manifest-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
-    "frame-src 'none'",
+    `frame-src ${adOrigins}`,
     "frame-ancestors 'none'",
     ...(isDev ? [] : ["upgrade-insecure-requests"]),
   ]

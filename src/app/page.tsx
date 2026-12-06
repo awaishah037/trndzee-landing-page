@@ -76,10 +76,10 @@ export default function HomePage() {
             ))}
           </div>
         </section>
+
+        <AdSlot slot="banner320x50" />
       </main>
       <SiteFooter />
-      <AdSlot slot="socialBar" />
-      <AdSlot slot="popunder" />
     </div>
   );
 }

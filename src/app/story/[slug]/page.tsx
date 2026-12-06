@@ -124,6 +124,8 @@ export default async function StoryPage({ params }: StoryPageProps) {
               dentist for advice about your own situation.
             </p>
           </aside>
+
+          <AdSlot slot="banner300x250" />
         </article>
 
         <section aria-label="Related stories" className="pb-4">
@@ -136,8 +138,6 @@ export default async function StoryPage({ params }: StoryPageProps) {
         </section>
       </main>
       <SiteFooter />
-      <AdSlot slot="socialBar" />
-      <AdSlot slot="popunder" />
     </div>
   );
 }

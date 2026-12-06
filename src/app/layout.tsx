@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { TikTok_Sans } from "next/font/google";
 import { headers } from "next/headers";
 
+import { AdSlot } from "@/components/ad-slot";
 import { JsonLd } from "@/components/json-ld";
 import { getLandingSiteUrl } from "@/lib/site";
 
@@ -79,6 +80,8 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col font-[family-name:var(--font-body)]">
         <JsonLd nonce={nonce} />
         {children}
+        <AdSlot slot="socialBar" />
+        <AdSlot slot="popunder" />
       </body>
     </html>
   );

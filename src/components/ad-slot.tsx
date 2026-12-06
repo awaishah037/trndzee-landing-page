@@ -1,35 +1,96 @@
+import { headers } from "next/headers";
+import Script from "next/script";
+
 import { adConfig, type AdSlotName } from "@/lib/ad-config";
 
 /**
- * Renders an ad unit from src/lib/ad-config.ts.
- * With no code configured, native banner slots show a clearly labelled
- * placeholder so layout can be reviewed in preview; social bar and
- * popunder slots render nothing until real codes are added.
+ * Renders a real Adsterra unit from src/lib/ad-config.ts.
+ *
+ * Scripts are loaded with next/script (afterInteractive) and carry the
+ * per-request CSP nonce, so they execute under the nonce +
+ * strict-dynamic policy in src/lib/csp.ts. Scripts injected through
+ * dangerouslySetInnerHTML would never run.
+ *
+ * Placements:
+ * - popunder + socialBar: site-wide from the root layout, once per page.
+ * - nativeBanner: homepage and article pages, once per page.
+ * - banner300x250: article pages only.
+ * - banner320x50: homepage only.
+ * The two iframe banners share the global `atOptions`, so they must
+ * never appear on the same page view.
  */
-export function AdSlot({ slot }: { slot: AdSlotName }) {
-  const config = adConfig[slot];
+export async function AdSlot({ slot }: { slot: AdSlotName }) {
+  const nonce = (await headers()).get("x-nonce") ?? undefined;
 
-  if (config.enabled && config.code.trim()) {
+  if (slot === "popunder" && adConfig.popunder.enabled) {
     return (
-      <div
-        aria-label="Advertisement"
-        dangerouslySetInnerHTML={{ __html: config.code }}
+      <Script
+        id="adsterra-popunder"
+        src={adConfig.popunder.src}
+        strategy="afterInteractive"
+        nonce={nonce}
+        data-cfasync="false"
       />
     );
   }
 
-  if (slot === "nativeBanner") {
+  if (slot === "socialBar" && adConfig.socialBar.enabled) {
+    return (
+      <Script
+        id="adsterra-social-bar"
+        src={adConfig.socialBar.src}
+        strategy="afterInteractive"
+        nonce={nonce}
+        data-cfasync="false"
+      />
+    );
+  }
+
+  if (slot === "nativeBanner" && adConfig.nativeBanner.enabled) {
+    return (
+      <div aria-label="Advertisement" className="my-8 w-full overflow-hidden">
+        <Script
+          id="adsterra-native-banner"
+          src={adConfig.nativeBanner.src}
+          strategy="afterInteractive"
+          nonce={nonce}
+          data-cfasync="false"
+        />
+        <div id={adConfig.nativeBanner.containerId} />
+      </div>
+    );
+  }
+
+  if (slot === "banner300x250" || slot === "banner320x50") {
+    const banner = adConfig[slot];
+    if (!banner.enabled) {
+      return null;
+    }
+    const optionsScript = `atOptions = { 'key' : '${banner.key}', 'format' : 'iframe', 'height' : ${banner.height}, 'width' : ${banner.width}, 'params' : {} };`;
     return (
       <div
-        aria-label="Advertisement placeholder"
-        className="my-8 grid min-h-28 place-items-center rounded-xl border border-dashed border-[var(--border-strong)] bg-[var(--surface-muted)] px-4 py-6 text-center"
+        aria-label="Advertisement"
+        className="my-8 flex w-full justify-center overflow-hidden"
       >
-        <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[var(--muted)]">
-          Advertisement
-        </p>
-        <p className="mt-1 text-xs text-[var(--muted)]">
-          Ad space reserved. Ads will appear here.
-        </p>
+        <div
+          className="max-w-full overflow-hidden"
+          style={{ width: banner.width, minHeight: banner.height }}
+        >
+          <Script
+            id={`adsterra-${slot}-options`}
+            strategy="afterInteractive"
+            nonce={nonce}
+          >
+            {optionsScript}
+          </Script>
+          <Script
+            id={`adsterra-${slot}`}
+            src={banner.src}
+            strategy="afterInteractive"
+            nonce={nonce}
+            data-cfasync="false"
+          />
+        </div>
       </div>
     );
   }
