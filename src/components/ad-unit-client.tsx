@@ -11,7 +11,8 @@ type AdUnitClientProps = {
     | "banner320x50"
     | "banner728x90"
     | "banner468x60"
-    | "banner160x600";
+    | "banner160x600"
+    | "banner160x300";
   src: string;
   nonce?: string;
   containerId?: string;
@@ -215,11 +216,13 @@ export function AdUnitClient({
       ? "hidden min-[860px]:flex"
       : slot === "banner468x60"
         ? "hidden min-[540px]:flex"
-        : slot === "banner160x600"
+        : slot === "banner160x600" || slot === "banner160x300"
           ? "hidden min-[1280px]:flex"
           : "flex";
   const minHeight =
-    slot === "banner300x250" || slot === "banner160x600"
+    slot === "banner300x250" ||
+    slot === "banner160x600" ||
+    slot === "banner160x300"
       ? "min-h-[90px]"
       : slot === "banner728x90"
         ? "min-h-[90px]"

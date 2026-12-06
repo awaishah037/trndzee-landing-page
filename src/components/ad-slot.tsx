@@ -20,7 +20,8 @@ import { adConfig, type AdSlotName } from "@/lib/ad-config";
  * All iframe banners share the global `atOptions`; they load
  * direct in-page, serialized through a queue in ad-unit-client.tsx
  * so multiple banners on one page cannot clash.
- * - banner728x90 / banner468x60 / banner160x600: desktop only,
+ * - banner728x90 / banner468x60 / banner160x600 / banner160x300:
+ *   desktop only,
  *   gated by viewport width so they never load on mobile.
  */
 export async function AdSlot({ slot }: { slot: AdSlotName }) {
@@ -54,7 +55,8 @@ export async function AdSlot({ slot }: { slot: AdSlotName }) {
     slot === "banner320x50" ||
     slot === "banner728x90" ||
     slot === "banner468x60" ||
-    slot === "banner160x600"
+    slot === "banner160x600" ||
+    slot === "banner160x300"
   ) {
     const banner = adConfig[slot];
     if (!banner.enabled) {

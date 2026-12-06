@@ -1,6 +1,7 @@
 /**
  * Adsterra ad units for stories.trendzee.info (Approved, Active).
- * Adult ads are OFF on these units. No Smartlink / direct link.
+ * Adult ads are OFF except Banner 160x300 (adult ON, Awais
+ * approved). No Smartlink / direct link.
  *
  * Original codes from Adsterra:
  *
@@ -48,6 +49,12 @@
  *   src https://bauval.org/22/7e09a0b851af18dea7f277562b3274a2
  * Each uses the same atOptions iframe code shape as above.
  *
+ * Banner 160x300 (adult ads ON on this unit only, approved by
+ * Awais; all other units adult OFF):
+ * key 7355bf2e360804d875a14ff6bb499a32
+ *   src https://bauval.org/22/7355bf2e360804d875a14ff6bb499a32
+ * Same atOptions iframe code shape, height 300 width 160.
+ *
  * The parsed fields below are rendered with next/script in
  * src/components/ad-slot.tsx so the scripts actually execute under the
  * nonce + strict-dynamic CSP in src/lib/csp.ts (raw innerHTML script
@@ -69,7 +76,8 @@ export type AdSlotName =
   | "banner320x50"
   | "banner728x90"
   | "banner468x60"
-  | "banner160x600";
+  | "banner160x600"
+  | "banner160x300";
 
 export const adConfig = {
   popunder: {
@@ -122,5 +130,13 @@ export const adConfig = {
     height: 600,
     minWidth: 1280,
     src: "https://bauval.org/22/7e09a0b851af18dea7f277562b3274a2",
+  },
+  banner160x300: {
+    enabled: true,
+    key: "7355bf2e360804d875a14ff6bb499a32",
+    width: 160,
+    height: 300,
+    minWidth: 1280,
+    src: "https://bauval.org/22/7355bf2e360804d875a14ff6bb499a32",
   },
 } as const;

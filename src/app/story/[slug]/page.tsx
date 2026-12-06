@@ -134,8 +134,11 @@ export default async function StoryPage({ params }: StoryPageProps) {
         </article>
 
         <aside aria-label="Advertisement" className="hidden xl:block">
-          <div className="sticky top-24 py-14">
+          <div className="py-14">
             <AdSlot slot="banner160x600" />
+            <div className="sticky top-24 mt-6">
+              <AdSlot slot="banner160x300" />
+            </div>
           </div>
         </aside>
         </div>
