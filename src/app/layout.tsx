@@ -29,14 +29,14 @@ const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.tri
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Trendzee | Reels worth stopping for",
-    template: "%s | trendzee",
+    default: "Trendzee | Tooth Care, Dental Tips and Smile Stories",
+    template: "%s | Trendzee",
   },
-  applicationName: "trendzee",
-  authors: [{ name: "trendzee" }],
-  creator: "trendzee",
+  applicationName: "Trendzee",
+  authors: [{ name: "Trendzee Team" }],
+  creator: "Trendzee",
   description:
-    "A playful destination for short-form stories, creators, and visual culture.",
+    "Practical, easy-to-read stories about tooth care, dental tips, smile care, and oral health.",
   robots: {
     index: true,
     follow: true,
@@ -48,21 +48,21 @@ export const metadata: Metadata = {
     apple: "/brand/trendzee-favicon.png",
   },
   openGraph: {
-    title: "trendzee | Reels worth stopping for",
+    title: "Trendzee | Tooth Care, Dental Tips and Smile Stories",
     description:
-      "Discover short-form stories, creators, and visual culture on trendzee.",
+      "Practical stories about tooth care, dental tips, smile care, and oral health.",
     type: "website",
     url: "/",
-    siteName: "trendzee",
+    siteName: "Trendzee",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "trendzee | Reels worth stopping for",
+    title: "Trendzee | Tooth Care, Dental Tips and Smile Stories",
     description:
-      "Discover short-form stories, creators, and visual culture on trendzee.",
+      "Practical stories about tooth care, dental tips, smile care, and oral health.",
   },
-  category: "entertainment",
+  category: "health",
   ...(googleVerification
     ? { verification: { google: googleVerification } }
     : {}),
