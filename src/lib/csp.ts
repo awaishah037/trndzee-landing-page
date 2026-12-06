@@ -3,7 +3,6 @@ export function createNonce(): string {
 }
 
 export function buildContentSecurityPolicy(nonce: string): string {
-  const isDev = process.env.NODE_ENV === "development";
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
   const supabaseOrigins = [
     "https://*.supabase.co",
@@ -11,36 +10,41 @@ export function buildContentSecurityPolicy(nonce: string): string {
     ...(supabaseUrl ? [supabaseUrl, supabaseUrl.replace(/^https:/, "wss:")] : []),
   ].join(" ");
 
-  // Adsterra ad units (stories.trendzee.info). Scripts themselves are
-  // trusted via the per-request nonce + strict-dynamic; the host list
-  // covers older browsers and the frame/img/connect loads the units make.
-  const adOrigins =
-    "https://abscloud.org https://*.abscloud.org https://bauval.org https://*.bauval.org";
-
+  // Adsterra monetization (stories.trendzee.info): the unit loaders
+  // (abscloud.org / bauval.org) pull creatives, iframes, images and
+  // tracking calls from unpredictable advertiser domains, and the
+  // obfuscated loaders use eval-style decoding. Restricting
+  // frame/img/connect/script hosts to the loader domains left every
+  // unit blank, so https: is allowed for ad-delivery directives and
+  // 'unsafe-eval' is enabled. 'strict-dynamic' is dropped because it
+  // blocks parser-inserted downstream scripts the loaders write.
+  // Structural protections stay: frame-ancestors 'none',
+  // object-src 'none', base-uri 'self'.
   const scriptSrc = [
     "'self'",
     `'nonce-${nonce}'`,
-    "'strict-dynamic'",
-    adOrigins,
-    ...(isDev ? ["'unsafe-eval'"] : []),
+    "https:",
+    "'unsafe-eval'",
   ].join(" ");
 
   return [
     "default-src 'self'",
     `script-src ${scriptSrc}`,
-    "style-src 'self' 'unsafe-inline'",
-    `img-src 'self' blob: data: https://*.supabase.co https://images.unsplash.com ${adOrigins}`,
-    "font-src 'self'",
-    `connect-src 'self' ${supabaseOrigins} ${adOrigins}`,
-    "media-src 'self'",
+    "style-src 'self' 'unsafe-inline' https:",
+    "img-src 'self' blob: data: https:",
+    "font-src 'self' data: https:",
+    `connect-src 'self' ${supabaseOrigins} https: wss:`,
+    "media-src 'self' blob: data: https:",
     "worker-src 'self' blob:",
     "manifest-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
-    "form-action 'self'",
-    `frame-src ${adOrigins}`,
+    "form-action 'self' https:",
+    "frame-src https:",
     "frame-ancestors 'none'",
-    ...(isDev ? [] : ["upgrade-insecure-requests"]),
+    ...(process.env.NODE_ENV === "development"
+      ? []
+      : ["upgrade-insecure-requests"]),
   ]
     .join("; ")
     .replace(/\s{2,}/g, " ")

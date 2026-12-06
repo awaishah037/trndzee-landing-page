@@ -1,15 +1,16 @@
 import { headers } from "next/headers";
-import Script from "next/script";
 
+import { AdUnitClient } from "@/components/ad-unit-client";
 import { adConfig, type AdSlotName } from "@/lib/ad-config";
 
 /**
  * Renders a real Adsterra unit from src/lib/ad-config.ts.
  *
- * Scripts are loaded with next/script (afterInteractive) and carry the
- * per-request CSP nonce, so they execute under the nonce +
- * strict-dynamic policy in src/lib/csp.ts. Scripts injected through
- * dangerouslySetInnerHTML would never run.
+ * Injection happens client-side at the placement (see
+ * ad-unit-client.tsx): next/script afterInteractive injects into
+ * <head>, and iframe banner loaders place their creative next to
+ * their own script tag, so head injection left the reserved
+ * containers blank.
  *
  * Placements:
  * - popunder + socialBar: site-wide from the root layout, once per page.
@@ -24,40 +25,24 @@ export async function AdSlot({ slot }: { slot: AdSlotName }) {
 
   if (slot === "popunder" && adConfig.popunder.enabled) {
     return (
-      <Script
-        id="adsterra-popunder"
-        src={adConfig.popunder.src}
-        strategy="afterInteractive"
-        nonce={nonce}
-        data-cfasync="false"
-      />
+      <AdUnitClient slot={slot} src={adConfig.popunder.src} nonce={nonce} />
     );
   }
 
   if (slot === "socialBar" && adConfig.socialBar.enabled) {
     return (
-      <Script
-        id="adsterra-social-bar"
-        src={adConfig.socialBar.src}
-        strategy="afterInteractive"
-        nonce={nonce}
-        data-cfasync="false"
-      />
+      <AdUnitClient slot={slot} src={adConfig.socialBar.src} nonce={nonce} />
     );
   }
 
   if (slot === "nativeBanner" && adConfig.nativeBanner.enabled) {
     return (
-      <div aria-label="Advertisement" className="my-8 w-full overflow-hidden">
-        <Script
-          id="adsterra-native-banner"
-          src={adConfig.nativeBanner.src}
-          strategy="afterInteractive"
-          nonce={nonce}
-          data-cfasync="false"
-        />
-        <div id={adConfig.nativeBanner.containerId} />
-      </div>
+      <AdUnitClient
+        slot={slot}
+        src={adConfig.nativeBanner.src}
+        nonce={nonce}
+        containerId={adConfig.nativeBanner.containerId}
+      />
     );
   }
 
@@ -66,32 +51,15 @@ export async function AdSlot({ slot }: { slot: AdSlotName }) {
     if (!banner.enabled) {
       return null;
     }
-    const optionsScript = `atOptions = { 'key' : '${banner.key}', 'format' : 'iframe', 'height' : ${banner.height}, 'width' : ${banner.width}, 'params' : {} };`;
     return (
-      <div
-        aria-label="Advertisement"
-        className="my-8 flex w-full justify-center overflow-hidden"
-      >
-        <div
-          className="max-w-full overflow-hidden"
-          style={{ width: banner.width, minHeight: banner.height }}
-        >
-          <Script
-            id={`adsterra-${slot}-options`}
-            strategy="afterInteractive"
-            nonce={nonce}
-          >
-            {optionsScript}
-          </Script>
-          <Script
-            id={`adsterra-${slot}`}
-            src={banner.src}
-            strategy="afterInteractive"
-            nonce={nonce}
-            data-cfasync="false"
-          />
-        </div>
-      </div>
+      <AdUnitClient
+        slot={slot}
+        src={banner.src}
+        nonce={nonce}
+        bannerKey={banner.key}
+        width={banner.width}
+        height={banner.height}
+      />
     );
   }
 
