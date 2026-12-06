@@ -97,7 +97,7 @@ function loadBanner(
     // (bounded, so a no-fill unit cannot stall the queue) before
     // the next banner overwrites window.atOptions.
     const waitForIframe = () => {
-      const deadline = Date.now() + 700;
+      const deadline = Date.now() + 2500;
       const check = () => {
         if (host.querySelector("iframe") || Date.now() >= deadline) {
           finish();
@@ -111,7 +111,7 @@ function loadBanner(
     script.addEventListener("load", waitForIframe);
     script.addEventListener("error", finish);
     // Hard cap in case neither load nor error fires.
-    window.setTimeout(finish, 3000);
+    window.setTimeout(finish, 6000);
 
     host.appendChild(script);
   });
