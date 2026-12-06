@@ -52,7 +52,7 @@ export default async function OpenGraphImage({ params }: OgImageProps) {
             {title}
           </div>
           <div style={{ fontSize: 32, fontWeight: 700, color: "#bef264" }}>
-            Trendzee · trendzee.info
+            Trendzee · stories.trendzee.info
           </div>
         </div>
       </div>

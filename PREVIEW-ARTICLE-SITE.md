@@ -1,7 +1,8 @@
 # Trendzee article site preview
 
-Branch: `preview/article-site`. Preview only. Do not merge to `main`
-without Awais's approval of the preview deployment.
+Live on `https://stories.trendzee.info` (article site subdomain).
+The apex `trendzee.info` and videos subdomain stay on their own project;
+do not move them.
 
 ## What changed
 
@@ -38,7 +39,7 @@ network domains, or browsers will block the ad scripts.
 ## Link-survival test notes
 
 The first Facebook Story test should link to one article URL on
-trendzee.info. Before posting, check the link preview shows the correct
+stories.trendzee.info. Before posting, check the link preview shows the correct
 title, description, and image. After posting, monitor whether the link
 stays live, Page Quality / Account Status for any removal notice, and
 whether the article opens correctly from the Story. Record the exact

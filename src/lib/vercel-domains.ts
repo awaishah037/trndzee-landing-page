@@ -1,6 +1,5 @@
 import { unstable_cache } from "next/cache";
 
-import { CANONICAL_LANDING_SITE_URL } from "@/lib/site";
 import type { VercelProjectDomain } from "@/lib/types";
 
 const VERCEL_DOMAINS_URL = "https://api.vercel.com/v9/projects";
@@ -74,7 +73,9 @@ function getConfiguredBaseDomain(): string {
     return fromSiteUrl;
   }
 
-  return hostnameFromUrl(CANONICAL_LANDING_SITE_URL) ?? "trendzee.info";
+  // Base domain for subdomain selection stays the apex, even though
+  // the article site canonical origin is the stories subdomain.
+  return "trendzee.info";
 }
 
 function getVercelConfig(): VercelConfig {

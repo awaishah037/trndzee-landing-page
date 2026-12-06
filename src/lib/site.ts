@@ -1,6 +1,7 @@
 /**
- * Shared production URL identity for the landing (apex) app.
- * Landing CTA prefers the active subdomain from site_settings when set.
+ * Shared production URL identity for the article site.
+ * The article site lives on the stories subdomain; the apex domain
+ * (trendzee.info) and videos subdomain stay on their own project.
  */
 
 function normalizeOrigin(raw: string | undefined): string | null {
@@ -18,8 +19,8 @@ function normalizeOrigin(raw: string | undefined): string | null {
   }
 }
 
-/** Stable apex origin (no trailing slash). */
-export const CANONICAL_LANDING_SITE_URL = "https://trendzee.info";
+/** Stable article-site origin (no trailing slash). */
+export const CANONICAL_LANDING_SITE_URL = "https://stories.trendzee.info";
 
 /**
  * Default videos production origin (fallback when site_settings has no row).
@@ -29,11 +30,9 @@ export const CANONICAL_VIDEOS_SITE_URL =
   "https://videosonlinefree.trendzee.info";
 
 export function getLandingSiteUrl(): string {
-  return (
-    normalizeOrigin(process.env.NEXT_PUBLIC_SITE_URL) ??
-    normalizeOrigin(process.env.VERCEL_PROJECT_PRODUCTION_URL) ??
-    CANONICAL_LANDING_SITE_URL
-  );
+  // Pin metadata/JSON-LD to the canonical article-site origin so env
+  // values for the apex domain cannot leak into Facebook previews.
+  return CANONICAL_LANDING_SITE_URL;
 }
 
 export function getVideosSiteUrl(): string {
