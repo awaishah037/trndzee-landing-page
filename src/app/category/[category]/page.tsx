@@ -60,30 +60,19 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const items = articlesByCategory(found.name);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--background)] text-[var(--ink)]">
+    <div className="flex min-h-screen flex-col bg-white text-[#1a1a1a]">
       <SiteHeader active={found.slug} />
-      <main className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
-        <section className="py-12 sm:py-16">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-red-600">
-            Category
-          </p>
-          <h1 className="mt-4 text-4xl font-bold tracking-tight sm:text-5xl">
-            {found.name}
-          </h1>
-          <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--muted)]">
-            {found.blurb}
-          </p>
-        </section>
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4">
+        <h1 className="mt-6 text-2xl font-bold">{found.name}</h1>
+        <p className="mt-2 text-[15px] text-[#666666]">{found.blurb}</p>
 
         <AdSlot slot="banner728x90" />
 
-        <section aria-label={`${found.name} stories`} className="pb-8">
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {items.map((article) => (
-              <ArticleCard key={article.slug} article={article} />
-            ))}
-          </div>
-        </section>
+        <div className="mt-5 grid gap-5 pb-4 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((article) => (
+            <ArticleCard key={article.slug} article={article} />
+          ))}
+        </div>
 
         <AdSlot slot="nativeBanner" />
         <AdSlot slot="banner468x60" />

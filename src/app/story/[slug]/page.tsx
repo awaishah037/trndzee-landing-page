@@ -6,7 +6,6 @@ import { AdSlot } from "@/components/ad-slot";
 import { ArticleCard } from "@/components/article-card";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { VideoSection } from "@/components/video-section";
 import {
   articles,
   categorySlug,
@@ -64,11 +63,7 @@ export async function generateMetadata({
 
 function BodyBlock({ text }: { text: string }) {
   if (text.startsWith("## ")) {
-    return (
-      <h2 className="pt-4 text-2xl font-bold tracking-tight text-[var(--ink)]">
-        {text.slice(3)}
-      </h2>
-    );
+    return <h2 className="pt-3 text-xl font-bold">{text.slice(3)}</h2>;
   }
   return <p>{text}</p>;
 }
@@ -86,24 +81,20 @@ export default async function StoryPage({ params }: StoryPageProps) {
   const restPart = article.body.slice(6);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--background)] text-[var(--ink)]">
+    <div className="flex min-h-screen flex-col bg-white text-[#1a1a1a]">
       <SiteHeader active={categorySlug(article.category)} />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-5 pb-20 sm:px-8 xl:max-w-6xl">
-        <div className="xl:grid xl:grid-cols-[minmax(0,48rem)_160px] xl:justify-center xl:gap-10">
-          <article className="py-10 sm:py-14">
-            <Link
-              href={`/category/${categorySlug(article.category)}`}
-              className="inline-block rounded-full bg-[var(--ink)] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--lime)]"
-            >
-              {article.category}
-            </Link>
-            <h1 className="mt-5 text-3xl font-bold leading-[1.12] tracking-tight sm:text-5xl">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 pb-16">
+        <div className="xl:grid xl:grid-cols-[minmax(0,44rem)_160px] xl:justify-center xl:gap-8">
+          <article className="py-6">
+            <p className="text-xs font-bold uppercase tracking-wide text-[#d32f2f]">
+              <Link href={`/category/${categorySlug(article.category)}`}>
+                {article.category}
+              </Link>
+            </p>
+            <h1 className="mt-3 text-3xl font-bold leading-tight">
               {article.title}
             </h1>
-            <p className="mt-5 text-lg leading-8 text-[var(--muted)]">
-              {article.excerpt}
-            </p>
-            <p className="mt-6 border-y border-[var(--border)] py-4 text-sm font-semibold text-[var(--muted)]">
+            <p className="mt-3 text-sm text-[#666666]">
               By {article.author} · {formatDate(article.publishedAt)} ·{" "}
               {article.readMinutes} min read
             </p>
@@ -115,12 +106,12 @@ export default async function StoryPage({ params }: StoryPageProps) {
               alt={`${article.category} story artwork`}
               width={1200}
               height={675}
-              className="mt-8 aspect-[16/9] w-full rounded-2xl object-cover"
+              className="mt-5 aspect-[16/9] w-full object-cover"
             />
 
             <AdSlot slot="banner728x90" />
 
-            <div className="mt-10 space-y-6 text-[17px] leading-8 text-[var(--ink)]/90">
+            <div className="mt-5 space-y-5 text-[17px] leading-8">
               {firstPart.map((paragraph) => (
                 <BodyBlock key={paragraph.slice(0, 40)} text={paragraph} />
               ))}
@@ -128,7 +119,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
 
             <AdSlot slot="nativeBanner" />
 
-            <div className="space-y-6 text-[17px] leading-8 text-[var(--ink)]/90">
+            <div className="space-y-5 text-[17px] leading-8">
               {secondPart.map((paragraph) => (
                 <BodyBlock key={paragraph.slice(0, 40)} text={paragraph} />
               ))}
@@ -136,15 +127,15 @@ export default async function StoryPage({ params }: StoryPageProps) {
 
             <AdSlot slot="banner300x250" />
 
-            <div className="space-y-6 text-[17px] leading-8 text-[var(--ink)]/90">
+            <div className="space-y-5 text-[17px] leading-8">
               {restPart.map((paragraph) => (
                 <BodyBlock key={paragraph.slice(0, 40)} text={paragraph} />
               ))}
             </div>
 
             {article.health ? (
-              <aside className="mt-12 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 text-sm leading-6 text-[var(--muted)]">
-                <p className="font-bold text-[var(--ink)]">Please note</p>
+              <aside className="mt-8 border border-[#e5e5e5] bg-[#f9f9f9] p-4 text-sm leading-6 text-[#666666]">
+                <p className="font-bold text-[#1a1a1a]">Please note</p>
                 <p className="mt-1">
                   This article is general information, not medical advice.
                   If you have a health or skin concern, please see a
@@ -158,20 +149,18 @@ export default async function StoryPage({ params }: StoryPageProps) {
           </article>
 
           <aside aria-label="Advertisement" className="hidden xl:block">
-            <div className="py-14">
+            <div className="py-6">
               <AdSlot slot="banner160x600" />
-              <div className="sticky top-24 mt-6">
+              <div className="sticky top-6 mt-6">
                 <AdSlot slot="banner160x300" />
               </div>
             </div>
           </aside>
         </div>
 
-        <VideoSection />
-
-        <section aria-label="Related stories" className="pb-4">
-          <h2 className="text-2xl font-bold tracking-tight">More stories</h2>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <section aria-label="Related articles" className="border-t border-[#e5e5e5] pt-6">
+          <h2 className="text-xl font-bold">Related Articles</h2>
+          <div className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((item) => (
               <ArticleCard key={item.slug} article={item} />
             ))}
@@ -180,7 +169,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
       </main>
 
       {/* Mobile sticky bottom banner */}
-      <div className="fixed inset-x-0 bottom-0 z-40 flex justify-center bg-[var(--background)]/95 py-1 backdrop-blur sm:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 flex justify-center bg-white/95 py-1 sm:hidden">
         <AdSlot slot="banner320x50" />
       </div>
 

@@ -18,14 +18,14 @@ export function SiteFooter({ compact = false }: SiteFooterProps) {
 
   if (compact) {
     return (
-      <p className="text-[11px] text-white/55">
+      <p className="text-[11px] text-[#666666]">
         <span>© {year} StoryBuzz</span>
         {legalLinks.map((link) => (
           <span key={link.href}>
             <span className="mx-2" aria-hidden="true">
               ·
             </span>
-            <Link href={link.href} className="hover:text-white/85">
+            <Link href={link.href} className="hover:underline">
               {link.label}
             </Link>
           </span>
@@ -35,48 +35,36 @@ export function SiteFooter({ compact = false }: SiteFooterProps) {
   }
 
   return (
-    <footer className="mt-20 bg-[var(--ink)] text-white">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-3">
-        <div>
-          <p className="text-xl font-extrabold tracking-tight">
-            🔥 Story<span className="text-red-500">Buzz</span>
-          </p>
-          <p className="mt-3 max-w-xs text-sm leading-6 text-white/60">
-            Curious stories, entertainment, lifestyle ideas, and viral
-            facts worth sharing.
-          </p>
-        </div>
-        <nav aria-label="Categories">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/45">
-            Categories
-          </p>
-          <ul className="mt-4 space-y-2 text-sm font-semibold">
-            {categories.map((c) => (
-              <li key={c.slug}>
-                <Link href={`/category/${c.slug}`} className="hover:text-red-400">
-                  {c.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+    <footer className="mt-12 border-t border-[#e5e5e5] bg-white">
+      <div className="mx-auto w-full max-w-5xl px-4 py-8 text-center text-sm text-[#666666]">
+        <p className="text-lg font-bold text-[#1a1a1a]">
+          Story<span className="text-[#d32f2f]">Buzz</span>
+        </p>
+        <nav
+          aria-label="Categories"
+          className="mt-4 flex flex-wrap justify-center gap-x-5 gap-y-2 font-semibold text-[#1a1a1a]"
+        >
+          {categories.map((c) => (
+            <Link
+              key={c.slug}
+              href={`/category/${c.slug}`}
+              className="hover:text-[#d32f2f]"
+            >
+              {c.name}
+            </Link>
+          ))}
         </nav>
-        <nav aria-label="Legal">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/45">
-            StoryBuzz
-          </p>
-          <ul className="mt-4 space-y-2 text-sm font-semibold">
-            {legalLinks.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className="hover:text-red-400">
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <nav
+          aria-label="Legal"
+          className="mt-3 flex flex-wrap justify-center gap-x-5 gap-y-2"
+        >
+          {legalLinks.map((link) => (
+            <Link key={link.href} href={link.href} className="hover:underline">
+              {link.label}
+            </Link>
+          ))}
         </nav>
-      </div>
-      <div className="border-t border-white/10 py-5 text-center text-xs text-white/45">
-        <p>© {year} StoryBuzz. All rights reserved.</p>
+        <p className="mt-5">© {year} StoryBuzz. All rights reserved.</p>
         <p className="mt-1">
           Articles are general information, not medical advice.
         </p>
