@@ -2,17 +2,17 @@ const videos = [
   {
     title: "Watch: 15 seconds of pure fun",
     poster: "/images/earworm-song-stuck-in-head.svg",
-    src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+    src: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
   },
   {
     title: "Watch: the joyride clip everyone shares",
     poster: "/images/octopus-three-hearts-blue-blood.svg",
-    src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+    src: "https://test-videos.co.uk/vids/jellyfish/mp4/h264/360/Jellyfish_360_10s_1MB.mp4",
   },
   {
     title: "Watch: a tiny escape, big laughs",
     poster: "/images/wombat-cube-poop.svg",
-    src: "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+    src: "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/360/Big_Buck_Bunny_360_10s_1MB.mp4",
   },
 ];
 
@@ -28,7 +28,7 @@ export function VideoSection() {
           >
             <video
               controls
-              preload="none"
+              preload="metadata"
               poster={video.poster}
               className="aspect-video w-full"
               src={video.src}
