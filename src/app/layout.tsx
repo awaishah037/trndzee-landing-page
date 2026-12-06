@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { TikTok_Sans } from "next/font/google";
 import { headers } from "next/headers";
 
-import { AdSlot } from "@/components/ad-slot";
+import { adConfig } from "@/lib/ad-config";
 import { JsonLd } from "@/components/json-ld";
 import { getLandingSiteUrl } from "@/lib/site";
 
@@ -78,10 +78,22 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       className={`${display.variable} ${body.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-[family-name:var(--font-body)]">
+        {/* Popunder: parser-inserted script at body start, exactly as
+            Adsterra supplies it, executes immediately (no React
+            hydration wait). */}
+        <script
+          data-cfasync="false"
+          nonce={nonce}
+          src={adConfig.popunder.src}
+        />
         <JsonLd nonce={nonce} />
         {children}
-        <AdSlot slot="socialBar" />
-        <AdSlot slot="popunder" />
+        {/* Social Bar: parser-inserted before body end, as supplied. */}
+        <script
+          data-cfasync="false"
+          nonce={nonce}
+          src={adConfig.socialBar.src}
+        />
       </body>
     </html>
   );

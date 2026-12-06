@@ -77,7 +77,7 @@ function loadBanner(
 
     const script = document.createElement("script");
     script.src = src;
-    script.async = true;
+    script.async = false;
     script.dataset.cfasync = "false";
     script.dataset.adSlot = slot;
     if (nonce) {
@@ -97,7 +97,7 @@ function loadBanner(
     // (bounded, so a no-fill unit cannot stall the queue) before
     // the next banner overwrites window.atOptions.
     const waitForIframe = () => {
-      const deadline = Date.now() + 2500;
+      const deadline = Date.now() + 700;
       const check = () => {
         if (host.querySelector("iframe") || Date.now() >= deadline) {
           finish();
@@ -111,7 +111,7 @@ function loadBanner(
     script.addEventListener("load", waitForIframe);
     script.addEventListener("error", finish);
     // Hard cap in case neither load nor error fires.
-    window.setTimeout(finish, 6000);
+    window.setTimeout(finish, 3000);
 
     host.appendChild(script);
   });
@@ -182,7 +182,7 @@ export function AdUnitClient({
 
     const script = document.createElement("script");
     script.src = src;
-    script.async = true;
+    script.async = false;
     script.dataset.cfasync = "false";
     script.dataset.adSlot = slot;
     if (nonce) {
@@ -213,11 +213,11 @@ export function AdUnitClient({
   // so a no-fill unit leaves no large blank gap.
   const visibility =
     slot === "banner728x90"
-      ? "hidden min-[860px]:flex"
+      ? "hidden min-[768px]:flex"
       : slot === "banner468x60"
-        ? "hidden min-[540px]:flex"
+        ? "hidden min-[500px]:flex"
         : slot === "banner160x600" || slot === "banner160x300"
-          ? "hidden min-[1280px]:flex"
+          ? "hidden min-[1024px]:flex"
           : "flex";
   const minHeight =
     slot === "banner300x250" ||

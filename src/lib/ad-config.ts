@@ -112,7 +112,7 @@ export const adConfig = {
     key: "98bdac29dc3964dd0509570cde0f8d4a",
     width: 728,
     height: 90,
-    minWidth: 860,
+    minWidth: 768,
     src: "https://bauval.org/22/98bdac29dc3964dd0509570cde0f8d4a",
   },
   banner468x60: {
@@ -120,7 +120,7 @@ export const adConfig = {
     key: "0a1e961dcb393216fd2d30ae797857ca",
     width: 468,
     height: 60,
-    minWidth: 540,
+    minWidth: 500,
     src: "https://bauval.org/22/0a1e961dcb393216fd2d30ae797857ca",
   },
   banner160x600: {
@@ -128,7 +128,7 @@ export const adConfig = {
     key: "7e09a0b851af18dea7f277562b3274a2",
     width: 160,
     height: 600,
-    minWidth: 1280,
+    minWidth: 1024,
     src: "https://bauval.org/22/7e09a0b851af18dea7f277562b3274a2",
   },
   banner160x300: {
@@ -136,7 +136,7 @@ export const adConfig = {
     key: "7355bf2e360804d875a14ff6bb499a32",
     width: 160,
     height: 300,
-    minWidth: 1280,
+    minWidth: 1024,
     src: "https://bauval.org/22/7355bf2e360804d875a14ff6bb499a32",
   },
 } as const;
