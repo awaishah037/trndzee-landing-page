@@ -33,36 +33,18 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#1a1a1a]">
+    <div>
       <SiteHeader active="home" />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4">
+      <main className="mx-auto w-full max-w-2xl px-4">
         <AdSlot slot="banner728x90" />
-
-        <h1 className="mt-6 text-2xl font-bold">Latest Articles</h1>
-
-        <div className="mt-5 grid gap-5 pb-4 sm:grid-cols-2 lg:grid-cols-3">
-          {articles.map((article, index) => (
-            <Fragment key={article.slug}>
-              <ArticleCard article={article} />
-              {index === 2 ? (
-                <div className="sm:col-span-2 lg:col-span-3">
-                  <AdSlot slot="nativeBanner" />
-                </div>
-              ) : null}
-              {index === 5 ? (
-                <div className="sm:col-span-2 lg:col-span-3">
-                  <AdSlot slot="banner468x60" />
-                </div>
-              ) : null}
-              {index === 8 ? (
-                <div className="sm:col-span-2 lg:col-span-3">
-                  <AdSlot slot="banner300x250" />
-                </div>
-              ) : null}
-            </Fragment>
-          ))}
-        </div>
-
+        {articles.map((article, index) => (
+          <Fragment key={article.slug}>
+            <ArticleCard article={article} />
+            {index === 2 ? <AdSlot slot="nativeBanner" /> : null}
+            {index === 5 ? <AdSlot slot="banner468x60" /> : null}
+            {index === 8 ? <AdSlot slot="banner300x250" /> : null}
+          </Fragment>
+        ))}
         <AdSlot slot="banner320x50" />
       </main>
       <SiteFooter />

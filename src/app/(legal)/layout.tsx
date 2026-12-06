@@ -10,9 +10,9 @@ export const metadata: Metadata = {
 
 export default function LegalLayout({ children }: { children: ReactNode }) {
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#1a1a1a]">
+    <div >
       <SiteHeader />
-      <main className="legal-simple mx-auto w-full max-w-3xl flex-1 px-4 pb-10">
+      <main className="mx-auto w-full max-w-2xl px-4 pb-10">
         {children}
       </main>
       <SiteFooter />

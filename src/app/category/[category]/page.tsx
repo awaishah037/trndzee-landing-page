@@ -60,20 +60,14 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
   const items = articlesByCategory(found.name);
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-[#1a1a1a]">
+    <div>
       <SiteHeader active={found.slug} />
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4">
-        <h1 className="mt-6 text-2xl font-bold">{found.name}</h1>
-        <p className="mt-2 text-[15px] text-[#666666]">{found.blurb}</p>
-
+      <main className="mx-auto w-full max-w-2xl px-4">
+        <h1 className="mt-4 text-2xl font-bold">{found.name}</h1>
         <AdSlot slot="banner728x90" />
-
-        <div className="mt-5 grid gap-5 pb-4 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((article) => (
-            <ArticleCard key={article.slug} article={article} />
-          ))}
-        </div>
-
+        {items.map((article) => (
+          <ArticleCard key={article.slug} article={article} />
+        ))}
         <AdSlot slot="nativeBanner" />
         <AdSlot slot="banner468x60" />
         <AdSlot slot="banner320x50" />

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { TikTok_Sans } from "next/font/google";
 import { headers } from "next/headers";
 
 import { adConfig } from "@/lib/ad-config";
@@ -7,22 +6,6 @@ import { JsonLd } from "@/components/json-ld";
 import { getLandingSiteUrl } from "@/lib/site";
 
 import "./globals.css";
-
-const display = TikTok_Sans({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-  fallback: ["Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
-});
-
-const body = TikTok_Sans({
-  variable: "--font-body",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-  fallback: ["Segoe UI", "Helvetica Neue", "Arial", "sans-serif"],
-});
 
 const siteUrl = getLandingSiteUrl();
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
@@ -76,9 +59,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${display.variable} ${body.variable} h-full antialiased`}
+      className="h-full"
     >
-      <body className="min-h-full flex flex-col font-[family-name:var(--font-body)]">
+      <body className="min-h-full flex flex-col">
         {/* Popunder: parser-inserted script at body start, exactly as
             Adsterra supplies it, executes immediately. */}
         <script
