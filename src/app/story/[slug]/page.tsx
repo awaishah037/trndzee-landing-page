@@ -6,6 +6,7 @@ import { AdSlot } from "@/components/ad-slot";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { articles, getArticle, relatedArticles } from "@/lib/articles";
+import { articleImage } from "@/lib/article-images";
 import { CANONICAL_LANDING_SITE_URL } from "@/lib/site";
 
 type StoryPageProps = {
@@ -26,7 +27,7 @@ export async function generateMetadata({
   }
 
   const url = `${CANONICAL_LANDING_SITE_URL}/story/${article.slug}`;
-  const image = `${CANONICAL_LANDING_SITE_URL}/story/${article.slug}/opengraph-image`;
+  const image = articleImage(article.slug);
 
   return {
     title: article.title,
@@ -43,7 +44,7 @@ export async function generateMetadata({
       publishedTime: article.publishedAt,
       authors: [article.author],
       section: article.category,
-      images: [{ url: image, width: 1200, height: 630, alt: article.title }],
+      images: [{ url: image, width: 1200, height: 675, alt: article.title }],
     },
     twitter: {
       card: "summary_large_image",
@@ -83,7 +84,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
 
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={`/images/${article.slug}.svg`}
+              src={articleImage(article.slug)}
               alt=""
               width={1200}
               height={675}

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import type { Article } from "@/lib/articles";
+import { articleImage } from "@/lib/article-images";
 
 export function ArticleCard({ article }: { article: Article }) {
   return (
@@ -8,7 +9,7 @@ export function ArticleCard({ article }: { article: Article }) {
       <Link href={`/story/${article.slug}`} className="block text-black no-underline">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={`/images/${article.slug}.svg`}
+          src={articleImage(article.slug)}
           alt=""
           width={1200}
           height={675}
