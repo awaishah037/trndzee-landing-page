@@ -1,61 +1,85 @@
-import { Circle, Play } from "@phosphor-icons/react/ssr";
 import type { Metadata } from "next";
+import Link from "next/link";
 
+import { AdSlot } from "@/components/ad-slot";
+import { ArticleCard } from "@/components/article-card";
 import { SiteFooter } from "@/components/site-footer";
-import { getVideoSubdomainUrl } from "@/lib/site-settings";
+import { SiteHeader } from "@/components/site-header";
+import { articles, categories } from "@/lib/articles";
+import { CANONICAL_LANDING_SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Trending Videos",
-  description: "Watch the latest trending videos on trendzee.",
-  alternates: { canonical: "/" },
+  title: "Trendzee | Tooth Care, Dental Tips and Smile Stories",
+  description:
+    "Practical, easy-to-read stories about tooth care, dental tips, smile care, and oral health from Trendzee.",
+  alternates: { canonical: `${CANONICAL_LANDING_SITE_URL}/` },
   openGraph: {
-    title: "Trending Videos",
-    description: "Watch the latest trending videos on trendzee.",
-    url: "/",
+    title: "Trendzee | Tooth Care, Dental Tips and Smile Stories",
+    description:
+      "Practical, easy-to-read stories about tooth care, dental tips, smile care, and oral health from Trendzee.",
+    url: `${CANONICAL_LANDING_SITE_URL}/`,
     type: "website",
+    siteName: "Trendzee",
+    locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Trending Videos",
-    description: "Watch the latest trending videos on trendzee.",
+    title: "Trendzee | Tooth Care, Dental Tips and Smile Stories",
+    description:
+      "Practical stories about tooth care, dental tips, smile care, and oral health.",
   },
 };
 
-export const dynamic = "force-dynamic";
+export default function HomePage() {
+  const [featured, ...rest] = articles;
 
-export default async function HomePage() {
-  const videoSubdomainUrl = await getVideoSubdomainUrl();
   return (
-    <main className="relative flex min-h-[100svh] flex-col bg-[var(--ink)] px-5 text-[var(--background)]">
-      <div className="absolute right-4 top-4 z-20 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.2em] text-white/70 sm:right-6 sm:top-6">
-        <Circle size={8} weight="fill" className="text-[var(--lime)]" />
-        Live
-      </div>
+    <div className="flex min-h-screen flex-col bg-[var(--background)] text-[var(--ink)]">
+      <SiteHeader active="home" />
+      <main className="mx-auto w-full max-w-6xl flex-1 px-5 sm:px-8">
+        <section className="py-12 sm:py-16">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-[var(--lavender)]">
+            Tooth care · Dental tips · Smile care
+          </p>
+          <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-[1.05] tracking-tight sm:text-6xl">
+            Simple stories for a healthier smile.
+          </h1>
+          <p className="mt-5 max-w-2xl text-base leading-7 text-[var(--muted)] sm:text-lg">
+            Clear, practical articles about brushing, flossing, sensitivity,
+            whitening, and knowing when to see a dentist. No miracle claims,
+            just guidance you can use every day.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            {categories.map((c) => (
+              <Link
+                key={c.slug}
+                href={`/category/${c.slug}`}
+                className="rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-bold transition-colors hover:border-[var(--ink)]"
+              >
+                {c.name}
+              </Link>
+            ))}
+          </div>
+        </section>
 
-      <div className="flex flex-1 flex-col items-center justify-center py-16 text-center">
-        <h1 className="font-[family-name:var(--font-body)] text-[clamp(2.75rem,12vw,7.5rem)] font-bold leading-[0.88] tracking-[-0.065em]">
-          <span className="trending-gradient-text block">Trending</span>
-          <span className="mt-[0.12em] block text-white">Videos</span>
-        </h1>
+        <section aria-label="Featured story" className="pb-4">
+          <ArticleCard article={featured} />
+        </section>
 
-        <p className="mt-5 max-w-md text-sm leading-6 text-white/55 sm:mt-6 sm:text-base">
-          Browse trending categories and watch now.
-        </p>
+        <AdSlot slot="nativeBanner" />
 
-        <a
-          href={videoSubdomainUrl}
-          className="watch-video-cta mt-8 inline-flex min-h-14 items-center gap-3 rounded-full bg-white px-8 text-base font-bold text-black focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:mt-10 sm:min-h-16 sm:gap-4 sm:px-10 sm:text-xl"
-        >
-          <span className="relative z-[1] grid size-9 place-items-center rounded-full bg-[var(--lime)] text-[var(--ink)] sm:size-10">
-            <Play size={18} weight="fill" />
-          </span>
-          <span className="relative z-[1]">Watch Now</span>
-        </a>
-      </div>
-
-      <div className="pb-5 pt-2 text-center">
-        <SiteFooter compact />
-      </div>
-    </main>
+        <section aria-label="Latest stories" className="py-8">
+          <h2 className="text-2xl font-bold tracking-tight">Latest stories</h2>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {rest.map((article) => (
+              <ArticleCard key={article.slug} article={article} />
+            ))}
+          </div>
+        </section>
+      </main>
+      <SiteFooter />
+      <AdSlot slot="socialBar" />
+      <AdSlot slot="popunder" />
+    </div>
   );
 }
