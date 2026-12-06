@@ -17,11 +17,11 @@ import { adConfig, type AdSlotName } from "@/lib/ad-config";
  * - nativeBanner: homepage and article pages, once per page.
  * - banner300x250: article pages only.
  * - banner320x50: homepage only.
- * The two original iframe banners share the global `atOptions`, so
- * they must never appear on the same page view.
+ * All iframe banners share the global `atOptions`; they load
+ * direct in-page, serialized through a queue in ad-unit-client.tsx
+ * so multiple banners on one page cannot clash.
  * - banner728x90 / banner468x60 / banner160x600: desktop only,
- *   isolated srcdoc iframes, gated by viewport width so they
- *   never load on mobile.
+ *   gated by viewport width so they never load on mobile.
  */
 export async function AdSlot({ slot }: { slot: AdSlotName }) {
   const nonce = (await headers()).get("x-nonce") ?? undefined;
@@ -69,7 +69,6 @@ export async function AdSlot({ slot }: { slot: AdSlotName }) {
         width={banner.width}
         height={banner.height}
         minWidth={"minWidth" in banner ? banner.minWidth : undefined}
-        isolated={"minWidth" in banner}
       />
     );
   }

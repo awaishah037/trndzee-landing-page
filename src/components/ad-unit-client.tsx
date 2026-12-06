@@ -20,13 +20,6 @@ type AdUnitClientProps = {
   height?: number;
   /** Desktop units: only load at/above this viewport width. */
   minWidth?: number;
-  /**
-   * Desktop banners render in an isolated srcdoc iframe with their
-   * own `atOptions`, so multiple iframe banners on one page cannot
-   * clash on the shared global. The original mobile banners keep
-   * direct injection (proven to fill on mobile).
-   */
-  isolated?: boolean;
 };
 
 declare global {
@@ -34,6 +27,93 @@ declare global {
     atOptions?: Record<string, unknown>;
     __trendzeeGlobalAds?: Set<string>;
   }
+}
+
+/**
+ * Sequential queue for iframe banner units.
+ *
+ * Every Adsterra iframe banner reads the shared global
+ * `window.atOptions` when its loader executes, so banners on the
+ * same page (e.g. article: 728x90 + 468x60 + 160x600 + 300x250)
+ * must load one at a time: set atOptions, append the loader inside
+ * its placement container, wait for the loader to run and create
+ * its iframe, only then move to the next banner.
+ *
+ * Desktop banners previously rendered in isolated srcdoc iframes;
+ * Adsterra registered zero impressions for them while the directly
+ * injected original units registered impressions, so all banners
+ * now use the same direct in-page injection, serialized by this
+ * queue instead of iframe isolation.
+ */
+let bannerQueue: Promise<void> = Promise.resolve();
+
+function enqueueBanner(task: () => Promise<void>): void {
+  bannerQueue = bannerQueue.then(task, task);
+}
+
+function loadBanner(
+  host: HTMLElement,
+  slot: string,
+  src: string,
+  nonce: string | undefined,
+  bannerKey: string,
+  width: number,
+  height: number,
+): Promise<void> {
+  return new Promise((resolve) => {
+    if (host.querySelector(`script[data-ad-slot="${slot}"]`)) {
+      resolve();
+      return;
+    }
+
+    window.atOptions = {
+      key: bannerKey,
+      format: "iframe",
+      height,
+      width,
+      params: {},
+    };
+
+    const script = document.createElement("script");
+    script.src = src;
+    script.async = true;
+    script.dataset.cfasync = "false";
+    script.dataset.adSlot = slot;
+    if (nonce) {
+      script.nonce = nonce;
+    }
+
+    let settled = false;
+    const finish = () => {
+      if (!settled) {
+        settled = true;
+        resolve();
+      }
+    };
+
+    // The loader reads atOptions when it executes and inserts its
+    // creative iframe next to the script tag. Wait for that iframe
+    // (bounded, so a no-fill unit cannot stall the queue) before
+    // the next banner overwrites window.atOptions.
+    const waitForIframe = () => {
+      const deadline = Date.now() + 2500;
+      const check = () => {
+        if (host.querySelector("iframe") || Date.now() >= deadline) {
+          finish();
+          return;
+        }
+        window.setTimeout(check, 100);
+      };
+      check();
+    };
+
+    script.addEventListener("load", waitForIframe);
+    script.addEventListener("error", finish);
+    // Hard cap in case neither load nor error fires.
+    window.setTimeout(finish, 6000);
+
+    host.appendChild(script);
+  });
 }
 
 /**
@@ -45,11 +125,9 @@ declare global {
  * banner renders nowhere near the reserved container. Appending the
  * script element inside the placement container keeps the creative
  * in the slot. Popunder/Social Bar are overlays and load once per
- * page view from <body>.
- *
- * Desktop banner units (728x90 / 468x60 / 160x600) are isolated in
- * srcdoc iframes and gated by matchMedia, so they never load on
- * mobile and never fight over window.atOptions.
+ * page view from <body>. Iframe banners load direct in-page,
+ * serialized through the banner queue above. Desktop banners are
+ * additionally gated by matchMedia, so they never load on mobile.
  */
 export function AdUnitClient({
   slot,
@@ -60,7 +138,6 @@ export function AdUnitClient({
   width,
   height,
   minWidth,
-  isolated,
 }: AdUnitClientProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [viewportOk, setViewportOk] = useState(!minWidth);
@@ -77,7 +154,7 @@ export function AdUnitClient({
   }, [minWidth]);
 
   useEffect(() => {
-    if (isolated || !viewportOk) {
+    if (!viewportOk) {
       return;
     }
     const isGlobal = slot === "popunder" || slot === "socialBar";
@@ -96,13 +173,10 @@ export function AdUnitClient({
     }
 
     if (bannerKey && width && height) {
-      window.atOptions = {
-        key: bannerKey,
-        format: "iframe",
-        height,
-        width,
-        params: {},
-      };
+      enqueueBanner(() =>
+        loadBanner(host, slot, src, nonce, bannerKey, width, height),
+      );
+      return;
     }
 
     const script = document.createElement("script");
@@ -114,7 +188,7 @@ export function AdUnitClient({
       script.nonce = nonce;
     }
     host.appendChild(script);
-  }, [slot, src, nonce, bannerKey, width, height, isolated, viewportOk]);
+  }, [slot, src, nonce, bannerKey, width, height, viewportOk]);
 
   if (slot === "popunder" || slot === "socialBar") {
     return null;
@@ -132,53 +206,34 @@ export function AdUnitClient({
     );
   }
 
-  if (isolated && bannerKey && width && height) {
-    // Hidden below the unit's breakpoint; height reserved only
-    // where the unit can actually load, so mobile gets no gap.
-    const visibility =
-      slot === "banner728x90"
-        ? "hidden min-[860px]:flex"
+  // Desktop units stay hidden below their breakpoint and reserve
+  // no height there, so mobile layout is untouched. Reserved
+  // height is modest; the creative expands the slot when it fills,
+  // so a no-fill unit leaves no large blank gap.
+  const visibility =
+    slot === "banner728x90"
+      ? "hidden min-[860px]:flex"
+      : slot === "banner468x60"
+        ? "hidden min-[540px]:flex"
+        : slot === "banner160x600"
+          ? "hidden min-[1280px]:flex"
+          : "flex";
+  const minHeight =
+    slot === "banner300x250" || slot === "banner160x600"
+      ? "min-h-[90px]"
+      : slot === "banner728x90"
+        ? "min-h-[90px]"
         : slot === "banner468x60"
-          ? "hidden min-[540px]:flex"
-          : "hidden min-[1280px]:flex";
-    const srcDoc = [
-      '<!doctype html><html><head><meta charset="utf-8">',
-      "<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent}</style>",
-      "</head><body>",
-      `<script${nonce ? ` nonce="${nonce}"` : ""}>atOptions={'key':'${bannerKey}','format':'iframe','height':${height},'width':${width},'params':{}};</script>`,
-      `<script data-cfasync="false" src="${src}"></script>`,
-      "</body></html>",
-    ].join("");
-    return (
-      <div
-        aria-label="Advertisement"
-        className={`my-4 w-full justify-center overflow-hidden ${visibility}`}
-      >
-        {viewportOk ? (
-          <iframe
-            title="Advertisement"
-            width={width}
-            height={height}
-            srcDoc={srcDoc}
-            scrolling="no"
-            style={{ border: 0, maxWidth: "100%" }}
-          />
-        ) : (
-          <div style={{ width, height }} />
-        )}
-      </div>
-    );
-  }
+          ? "min-h-[60px]"
+          : "min-h-[50px]";
 
   return (
     <div
       aria-label="Advertisement"
-      className="my-4 flex w-full justify-center overflow-hidden"
+      className={`my-4 w-full justify-center overflow-hidden ${visibility}`}
     >
       <div
-        className={`max-w-full overflow-hidden ${
-          slot === "banner300x250" ? "min-h-[90px]" : "min-h-[50px]"
-        }`}
+        className={`max-w-full overflow-hidden ${minHeight}`}
         style={{ width }}
         ref={ref}
       />
