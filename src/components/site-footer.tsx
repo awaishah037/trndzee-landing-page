@@ -19,7 +19,7 @@ export function SiteFooter({ compact = false }: SiteFooterProps) {
   if (compact) {
     return (
       <p className="text-[11px] text-white/55">
-        <span>© {year} Trendzee</span>
+        <span>© {year} StoryBuzz</span>
         {legalLinks.map((link) => (
           <span key={link.href}>
             <span className="mx-2" aria-hidden="true">
@@ -38,10 +38,12 @@ export function SiteFooter({ compact = false }: SiteFooterProps) {
     <footer className="mt-20 bg-[var(--ink)] text-white">
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-5 py-12 sm:px-8 md:grid-cols-3">
         <div>
-          <p className="text-xl font-bold tracking-tight">Trendzee</p>
+          <p className="text-xl font-extrabold tracking-tight">
+            🔥 Story<span className="text-red-500">Buzz</span>
+          </p>
           <p className="mt-3 max-w-xs text-sm leading-6 text-white/60">
-            Clear, practical stories about tooth care, dental health, and
-            keeping your smile at its best.
+            Curious stories, entertainment, lifestyle ideas, and viral
+            facts worth sharing.
           </p>
         </div>
         <nav aria-label="Categories">
@@ -51,7 +53,7 @@ export function SiteFooter({ compact = false }: SiteFooterProps) {
           <ul className="mt-4 space-y-2 text-sm font-semibold">
             {categories.map((c) => (
               <li key={c.slug}>
-                <Link href={`/category/${c.slug}`} className="hover:text-[var(--lime)]">
+                <Link href={`/category/${c.slug}`} className="hover:text-red-400">
                   {c.name}
                 </Link>
               </li>
@@ -60,12 +62,12 @@ export function SiteFooter({ compact = false }: SiteFooterProps) {
         </nav>
         <nav aria-label="Legal">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-white/45">
-            Trendzee
+            StoryBuzz
           </p>
           <ul className="mt-4 space-y-2 text-sm font-semibold">
             {legalLinks.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="hover:text-[var(--lime)]">
+                <Link href={link.href} className="hover:text-red-400">
                   {link.label}
                 </Link>
               </li>
@@ -74,9 +76,9 @@ export function SiteFooter({ compact = false }: SiteFooterProps) {
         </nav>
       </div>
       <div className="border-t border-white/10 py-5 text-center text-xs text-white/45">
-        <p>© {year} Trendzee. All rights reserved.</p>
+        <p>© {year} StoryBuzz. All rights reserved.</p>
         <p className="mt-1">
-          Articles are general information, not medical or dental advice.
+          Articles are general information, not medical advice.
         </p>
       </div>
     </footer>

@@ -1,7 +1,6 @@
 "use client";
 
 import { Gauge, List, X } from "@phosphor-icons/react";
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 
@@ -11,7 +10,6 @@ import { categories } from "@/lib/articles";
 type SiteHeaderProps = {
   active?: string;
   dark?: boolean;
-  /** Legacy prop from the old Watch Now funnel; no longer rendered. */
   watchHref?: string;
 };
 
@@ -40,21 +38,13 @@ export function SiteHeader({ active, dark = false }: SiteHeaderProps) {
       <div className="mx-auto flex h-[68px] w-full max-w-6xl items-center justify-between px-5 sm:h-[72px] sm:px-8">
         <Link
           href="/"
-          className="relative block h-11 w-[118px] shrink-0 opacity-95 transition-opacity hover:opacity-70 sm:w-[178px]"
-          aria-label="Trendzee home"
+          className="flex shrink-0 items-center gap-2 text-2xl font-extrabold tracking-tight"
+          aria-label="StoryBuzz home"
         >
-          <Image
-            src={
-              dark
-                ? "/brand/trendzee-logo-white.png"
-                : "/brand/trendzee-logo-transparent.png"
-            }
-            alt="Trendzee"
-            fill
-            priority
-            sizes="(max-width: 640px) 118px, 178px"
-            className="object-contain object-left"
-          />
+          <span className="grid size-10 place-items-center rounded-xl bg-red-600 text-xl">
+            🔥
+          </span>
+          Story<span className="text-red-600">Buzz</span>
         </Link>
         <nav
           className="hidden items-center gap-6 text-[15px] font-semibold lg:flex"
@@ -66,7 +56,7 @@ export function SiteHeader({ active, dark = false }: SiteHeaderProps) {
               href={link.href}
               className={`border-b-2 py-2 transition-colors ${
                 active === link.key
-                  ? "border-[var(--lime)]"
+                  ? "border-red-600"
                   : "border-transparent hover:border-[var(--border-strong)]"
               }`}
             >
@@ -116,7 +106,7 @@ export function SiteHeader({ active, dark = false }: SiteHeaderProps) {
                 onClick={() => setMenuOpen(false)}
                 className={`rounded-[8px] px-4 py-3 text-sm font-bold ${
                   active === link.key
-                    ? "bg-[var(--ink)] text-[var(--lime)]"
+                    ? "bg-[var(--ink)] text-white"
                     : "hover:bg-black/5"
                 }`}
               >

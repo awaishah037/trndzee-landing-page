@@ -2,19 +2,19 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "trendzee",
-    short_name: "trendzee",
+    name: "StoryBuzz",
+    short_name: "StoryBuzz",
     description:
-      "A public directory of creator categories and short-form culture on trendzee.",
+      "Curious stories, entertainment, lifestyle ideas, and viral facts worth sharing.",
     start_url: "/",
     display: "browser",
     background_color: "#151614",
-    theme_color: "#151614",
+    theme_color: "#dc2626",
     icons: [
       {
-        src: "/brand/trendzee-favicon.png",
+        src: "/icon.svg",
         sizes: "any",
-        type: "image/png",
+        type: "image/svg+xml",
       },
     ],
   };

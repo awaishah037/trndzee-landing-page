@@ -11,16 +11,16 @@ export function JsonLd({ nonce }: JsonLdProps) {
     "@graph": [
       {
         "@type": "WebSite",
-        name: "trendzee",
+        name: "StoryBuzz",
         url: siteUrl,
         description:
-          "trendzee is a public directory of creator categories. Visitors pick a category on this site, then continue to the destination the operator published.",
+          "StoryBuzz publishes curious stories, entertainment explainers, lifestyle ideas, and viral facts worth sharing.",
       },
       {
         "@type": "Organization",
-        name: "trendzee",
+        name: "StoryBuzz",
         url: siteUrl,
-        logo: `${siteUrl}/brand/trendzee-logo.png`,
+        logo: `${siteUrl}/icon.svg`,
       },
     ],
   };

@@ -1,17 +1,10 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Trending Videos on trendzee";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+export const alt = "StoryBuzz — stories worth your scroll";
 
-export default async function OpenGraphImage() {
-  const logo = await readFile(
-    join(process.cwd(), "public/brand/trendzee-logo-white.png"),
-  );
-  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
-
+export default function OpenGraphImage() {
   return new ImageResponse(
     (
       <div
@@ -20,63 +13,22 @@ export default async function OpenGraphImage() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#151614",
-          position: "relative",
+          gap: 28,
+          background: "linear-gradient(135deg, #7c2d12 0%, #dc2626 55%, #7c3aed 100%)",
+          color: "#ffffff",
+          padding: "72px",
+          fontFamily: "sans-serif",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 180,
-            background:
-              "linear-gradient(180deg, rgba(124, 179, 66, 0.28) 0%, transparent 100%)",
-          }}
-        />
-        <img
-          src={logoSrc}
-          width={280}
-          height={77}
-          alt="trendzee"
-          style={{ marginBottom: 36 }}
-        />
-        <div
-          style={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-          }}
-        >
-          <div
-            style={{
-              fontSize: 112,
-              fontWeight: 800,
-              color: "#7cb342",
-              letterSpacing: -6,
-              lineHeight: 0.9,
-            }}
-          >
-            Trending
-          </div>
-          <div
-            style={{
-              fontSize: 112,
-              fontWeight: 800,
-              color: "#ffffff",
-              letterSpacing: -6,
-              lineHeight: 0.9,
-              marginTop: 10,
-            }}
-          >
-            Videos
-          </div>
+        <div style={{ fontSize: 84, fontWeight: 800 }}>
+          🔥 StoryBuzz
+        </div>
+        <div style={{ fontSize: 40, fontWeight: 600, color: "#fecaca" }}>
+          Stories · Entertainment · Lifestyle · Viral
         </div>
       </div>
     ),
-    { ...size },
+    size,
   );
 }

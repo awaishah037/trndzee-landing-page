@@ -27,43 +27,44 @@ const body = TikTok_Sans({
 const siteUrl = getLandingSiteUrl();
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
+const title = "StoryBuzz | Stories, Entertainment, Lifestyle & Viral Facts";
+const description =
+  "Curious stories, entertainment explainers, lifestyle ideas, and viral facts worth sharing.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Trendzee | Tooth Care, Dental Tips and Smile Stories",
-    template: "%s | Trendzee",
+    default: title,
+    template: "%s | StoryBuzz",
   },
-  applicationName: "Trendzee",
-  authors: [{ name: "Trendzee Team" }],
-  creator: "Trendzee",
-  description:
-    "Practical, easy-to-read stories about tooth care, dental tips, smile care, and oral health.",
+  applicationName: "StoryBuzz",
+  authors: [{ name: "StoryBuzz Team" }],
+  creator: "StoryBuzz",
+  description,
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true },
   },
   icons: {
-    icon: [{ url: "/brand/trendzee-favicon.png", type: "image/png" }],
-    shortcut: "/brand/trendzee-favicon.png",
-    apple: "/brand/trendzee-favicon.png",
+    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
   },
   openGraph: {
-    title: "Trendzee | Tooth Care, Dental Tips and Smile Stories",
-    description:
-      "Practical stories about tooth care, dental tips, smile care, and oral health.",
+    title,
+    description,
     type: "website",
     url: "/",
-    siteName: "Trendzee",
+    siteName: "StoryBuzz",
     locale: "en_US",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Trendzee | Tooth Care, Dental Tips and Smile Stories",
-    description:
-      "Practical stories about tooth care, dental tips, smile care, and oral health.",
+    title,
+    description,
   },
-  category: "health",
+  category: "entertainment",
   ...(googleVerification
     ? { verification: { google: googleVerification } }
     : {}),
@@ -79,8 +80,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col font-[family-name:var(--font-body)]">
         {/* Popunder: parser-inserted script at body start, exactly as
-            Adsterra supplies it, executes immediately (no React
-            hydration wait). */}
+            Adsterra supplies it, executes immediately. */}
         <script
           data-cfasync="false"
           nonce={nonce}

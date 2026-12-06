@@ -16,7 +16,7 @@ export default function LegalLayout({ children }: { children: ReactNode }) {
           href="/"
           className="text-xs font-semibold uppercase tracking-[0.18em] text-white/45 hover:text-white/80"
         >
-          trendzee
+          🔥 StoryBuzz
         </Link>
         {children}
         <SiteFooter />

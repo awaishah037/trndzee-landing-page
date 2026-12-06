@@ -1,17 +1,19 @@
 /**
- * Preview article data for the Trendzee article-site conversion.
+ * StoryBuzz viral stories content.
  *
- * Articles are stored in the repo for the trial so new stories can be
- * published through GitHub without an admin panel. These launch articles
- * are evergreen, factual dental-care topics and can be replaced or
- * extended as the real content calendar starts.
+ * Original articles written for StoryBuzz: curiosity stories,
+ * entertainment explainers, lifestyle ideas, and general
+ * health-and-beauty information. Headlines match the content;
+ * no fake death, miracle-cure, or deceptive claims.
+ *
+ * Body entries starting with "## " render as section headings.
  */
 
 export type ArticleCategory =
-  | "Tooth Care"
-  | "Dental Tips"
-  | "Smile Care"
-  | "Oral Health";
+  | "Stories"
+  | "Entertainment"
+  | "Lifestyle"
+  | "Viral";
 
 export type Article = {
   slug: string;
@@ -22,34 +24,36 @@ export type Article = {
   publishedAt: string;
   readMinutes: number;
   gradient: string;
+  emoji: string;
+  health?: boolean;
   body: string[];
 };
 
 export const categories: { name: ArticleCategory; slug: string; blurb: string }[] = [
   {
-    name: "Tooth Care",
-    slug: "tooth-care",
-    blurb: "Everyday habits that keep teeth clean and strong.",
+    name: "Stories",
+    slug: "stories",
+    blurb: "True human stories and remarkable lives, told simply.",
   },
   {
-    name: "Dental Tips",
-    slug: "dental-tips",
-    blurb: "Practical guidance for common dental questions.",
+    name: "Entertainment",
+    slug: "entertainment",
+    blurb: "Movies, music, TV, and the stories behind the screen.",
   },
   {
-    name: "Smile Care",
-    slug: "smile-care",
-    blurb: "Keeping your smile bright, safely and realistically.",
+    name: "Lifestyle",
+    slug: "lifestyle",
+    blurb: "Everyday ideas for home, habits, skin, and calm living.",
   },
   {
-    name: "Oral Health",
-    slug: "oral-health",
-    blurb: "Gums, habits, and the health of your whole mouth.",
+    name: "Viral",
+    slug: "viral",
+    blurb: "The curious facts and animal wonders everyone shares.",
   },
 ];
 
 export function categorySlug(name: ArticleCategory): string {
-  return categories.find((c) => c.name === name)?.slug ?? "tooth-care";
+  return categories.find((c) => c.name === name)?.slug ?? "stories";
 }
 
 export function categoryBySlug(slug: string) {
@@ -58,140 +62,291 @@ export function categoryBySlug(slug: string) {
 
 export const articles: Article[] = [
   {
-    slug: "how-to-brush-your-teeth-properly",
-    title: "How to Brush Your Teeth Properly: The Simple Routine Dentists Recommend",
+    slug: "octopus-three-hearts-blue-blood",
+    title: "An Octopus Has Three Hearts — and Its Blood Is Blue",
     excerpt:
-      "Two minutes, twice a day, gentle circles. The basics of brushing sound simple, but small technique mistakes can leave plaque behind.",
-    category: "Tooth Care",
-    author: "Trendzee Team",
+      "It sounds made up, but it is real biology. Here is why an octopus needs three hearts and why its blood runs blue instead of red.",
+    category: "Viral",
+    author: "StoryBuzz Team",
     publishedAt: "2026-12-06",
-    readMinutes: 3,
-    gradient: "from-emerald-500 to-teal-700",
+    readMinutes: 4,
+    gradient: "from-fuchsia-600 to-purple-900",
+    emoji: "🐙",
     body: [
-      "Most dental guidance agrees on the same foundation: brush twice a day for about two minutes with a fluoride toothpaste. The goal is to remove plaque, the sticky film of bacteria that builds up on teeth and along the gumline, before it hardens into tartar.",
-      "Technique matters more than force. Hold the brush at roughly a 45-degree angle to the gumline and use short, gentle circular strokes. Scrubbing hard back and forth can irritate gums and wear enamel over time, especially with a hard-bristled brush. A soft-bristled brush is the usual recommendation for most people.",
-      "Work in a pattern so nothing gets missed: outer surfaces, inner surfaces, then chewing surfaces, and finish with a gentle brush of the tongue. The inside of the front teeth is one of the most commonly skipped areas; tilting the brush vertically helps reach it.",
-      "Replace your toothbrush or brush head about every three to four months, or sooner if the bristles look frayed. A worn brush cleans less effectively, even if your routine is perfect.",
-      "Brushing is only part of the picture. Cleaning between teeth daily and regular dental checkups catch the problems a brush cannot reach.",
+      "If you designed an animal from scratch, you probably would not give it three hearts. An octopus has them anyway. Two of its hearts pump blood to the gills, where the blood picks up oxygen. The third, larger heart pumps that oxygen-rich blood around the rest of the body.",
+      "## Why three hearts?",
+      "Octopus blood is not very good at carrying oxygen, so the animal needs extra pumping power to keep things moving. The two branchial hearts handle the gills, while the systemic heart handles everything else — the arms, the brain, and the organs.",
+      "There is a catch. When an octopus swims, the systemic heart actually stops beating. That is one reason octopuses prefer crawling along the sea floor: swimming exhausts them quickly, so they save it for short bursts and escapes.",
+      "## Blue blood, explained",
+      "Human blood is red because it uses iron-based hemoglobin to carry oxygen. Octopus blood uses a copper-based protein called hemocyanin instead. Copper turns blue when it binds with oxygen, which is why octopus blood looks blue.",
+      "Hemocyanin works especially well in cold, low-oxygen water — exactly the conditions many octopuses live in. The trade-off is efficiency, which circles back to why three hearts are needed in the first place.",
+      "## More octopus oddities",
+      "The hearts are only the beginning. An octopus has a donut-shaped brain wrapped around its throat, and roughly two-thirds of its neurons are in its arms, letting each arm taste and decide some things on its own. It can also change color and texture in a fraction of a second to vanish against rock or sand.",
+      "So the next time a photo of an octopus crosses your feed, remember: three hearts, blue blood, and arms that think for themselves. Nature got there long before science fiction did.",
     ],
   },
   {
-    slug: "why-flossing-matters",
-    title: "Why Flossing Matters: Cleaning the Places Your Brush Cannot Reach",
+    slug: "man-who-planted-a-forest",
+    title: "The Man Who Planted a Forest, One Tree at a Time",
     excerpt:
-      "A toothbrush cleans the front, back, and tops of teeth. The tight spaces between them need something else.",
-    category: "Oral Health",
-    author: "Trendzee Team",
+      "In 1979, a teenager in Assam started planting trees on a barren sandbar. Decades later, his forest is bigger than many city parks — and elephants live in it.",
+    category: "Stories",
+    author: "StoryBuzz Team",
+    publishedAt: "2026-12-06",
+    readMinutes: 5,
+    gradient: "from-emerald-500 to-green-800",
+    emoji: "🌳",
+    body: [
+      "In 1979, Jadav Payeng was a teenager living near the Brahmaputra River in Assam, India. After a flood, he found snakes dead on a treeless sandbar, killed by heat with no shade to shelter in. He asked the forest department for help and was told, in effect, that nothing would grow there — but he could try planting bamboo.",
+      "He tried. Then he kept going.",
+      "## Forty years of planting",
+      "Year after year, Payeng carried seeds and saplings to the sandbar and planted them by hand. He watered young trees, protected them, and slowly expanded the green patch. There was no salary, no team, and for a long time, almost nobody knew what he was doing.",
+      "The forest he grew, now called Molai Forest after his nickname, covers roughly 550 hectares — an area larger than New York's Central Park. What began as bamboo now includes many species of trees, and the wildlife followed: deer, wild pigs, rhinos, and herds of elephants have all been recorded living there, along with Bengal tigers.",
+      "## Discovered by accident",
+      "Forest officials only stumbled on the scale of it around 2008, when a herd of elephants that had damaged crops nearby retreated into the forest and stayed. Officials followed them in and found a full jungle where their maps showed empty sandbar — and one man who had planted it.",
+      "Since then Payeng has received national recognition, including the Padma Shri, one of India's highest civilian honors, in 2015. He still lives simply near the forest and continues planting.",
+      "## Why the story travels",
+      "People share this story because it reverses the usual order of things. No government program, no big budget — one person repeating a small action for decades until it became an ecosystem. Payeng's own summary of the work is modest: he says he will keep planting until his last breath.",
+    ],
+  },
+  {
+    slug: "honey-never-spoils",
+    title: "Honey Never Really Spoils — Pots Thousands of Years Old Are Still Edible",
+    excerpt:
+      "Archaeologists have found sealed honey in ancient Egyptian tombs that is still good. The chemistry behind it is genuinely remarkable.",
+    category: "Viral",
+    author: "StoryBuzz Team",
     publishedAt: "2026-12-05",
-    readMinutes: 3,
-    gradient: "from-sky-500 to-blue-700",
+    readMinutes: 4,
+    gradient: "from-amber-400 to-orange-700",
+    emoji: "🍯",
     body: [
-      "Even a perfect brushing routine leaves the contact points between teeth mostly untouched. Plaque collects in those narrow spaces, and over time that can contribute to cavities between teeth and inflammation of the gums.",
-      "Floss works by sliding between teeth and curving around each tooth in a C shape, gently scraping plaque from the sides and just under the gumline. Snapping floss straight down can cut into the gum, so a slow, controlled motion is better.",
-      "If traditional string floss is difficult, alternatives include floss picks, interdental brushes, and water flossers. The best option is the one you will actually use every day, and a dentist or hygienist can suggest what suits your teeth and gums.",
-      "A little bleeding when you first start flossing is common if gums are inflamed, and it often improves within a week or two of consistent cleaning. Bleeding that continues, pain, or swelling is a reason to book a dental visit rather than stop cleaning altogether.",
+      "Most foods have an expiration date. Honey, kept sealed and dry, effectively does not. Archaeologists excavating ancient Egyptian tombs have found pots of honey thousands of years old that had not spoiled — darkened and thickened, but still honey.",
+      "## Why honey lasts",
+      "Honey is mostly sugar with very little water — typically under 20 percent. Bacteria and mold need water to grow, and honey's low water content, combined with its natural acidity, makes it a hostile place for microbes. Its high sugar concentration actually pulls water out of bacterial cells, killing them by dehydration.",
+      "Bees add one more ingredient: an enzyme called glucose oxidase. When honey is diluted slightly, this enzyme produces small amounts of hydrogen peroxide, which adds antibacterial protection. It is the same reason honey has been used on wounds for thousands of years.",
+      "## The catch: keep it sealed",
+      "Honey's near-immortality depends on storage. If it absorbs moisture from humid air, the water content rises and fermentation can begin. That is why a tightly closed jar in a cupboard outlasts an open one. Crystallization, by contrast, is harmless — gentle warming in warm water turns crystals back into liquid honey.",
+      "## A sweet time capsule",
+      "Because honey preserves so well, ancient pots give scientists a snapshot of the flowers and environment of their time. Pollen grains trapped in old honey can be identified under a microscope, revealing what was blooming near the hive millennia ago.",
+      "So that forgotten jar at the back of your cupboard is probably fine. Few foods can say the same after a decade — let alone after three thousand years.",
     ],
   },
   {
-    slug: "tooth-sensitivity-common-causes",
-    title: "Tooth Sensitivity: Common Causes and When to Get It Checked",
+    slug: "grace-darling-lighthouse-rescue",
+    title: "She Rowed Into a Storm: The Lighthouse Keeper's Daughter Who Became a Hero",
     excerpt:
-      "A sharp twinge from cold water or sweet food is common. Here is what usually causes it and which signs need a dentist.",
-    category: "Dental Tips",
-    author: "Trendzee Team",
+      "In 1838, 22-year-old Grace Darling spotted a shipwreck from her lighthouse window and rowed out through a gale with her father. Britain never forgot it.",
+    category: "Stories",
+    author: "StoryBuzz Team",
+    publishedAt: "2026-12-05",
+    readMinutes: 5,
+    gradient: "from-sky-500 to-indigo-800",
+    emoji: "🗼",
+    body: [
+      "On the night of 6 September 1838, the paddle steamer Forfarshire struck rocks off the Farne Islands, on England's northeast coast, during a violent storm. The ship broke in two. Some passengers and crew were washed away; others clung to the wreck on the rocks, waiting for daylight and hoping to be seen.",
+      "They were seen — by Grace Darling, the 22-year-old daughter of the lighthouse keeper at Longstone Lighthouse, who spotted the wreck from her window at dawn.",
+      "## A rowboat against the sea",
+      "The sea was still too rough for the lifeboat from the mainland to launch quickly. Grace and her father William decided to go themselves in the lighthouse's small rowing boat. Grace rowed while her father steered, crossing nearly a mile of storm-tossed water to reach the rocks.",
+      "They took off five survivors on the first trip — including an injured woman and two children whose parents had been lost — and William Darling returned with two of the rescued men to bring back four more. Nine people survived because of that boat.",
+      "## Instant fame, quiet life",
+      "The rescue made Grace Darling one of the most famous women in Britain. Newspapers told the story everywhere, artists painted her portrait, and gifts and letters poured in. She was awarded medals for bravery and received money from public donations and from Queen Victoria herself.",
+      "Grace, by most accounts, was shy and uncomfortable with the attention. She continued living at the lighthouse with her family. Sadly, she died just four years later, in 1842, from tuberculosis, at the age of 26.",
+      "## Why she is still remembered",
+      "The RNLI lifeboat station at Seahouses still bears her name, and the Grace Darling Museum stands in her home village of Bamburgh. Her story endures because it is simple and true: someone looked out of a window, saw people in trouble, and rowed toward them instead of waiting.",
+    ],
+  },
+  {
+    slug: "pimple-patches-do-they-work",
+    title: "Pimple Patches: Do Those Little Stickers Actually Work?",
+    excerpt:
+      "They are all over social media, but what do hydrocolloid patches really do to a spot? Here is the honest, unglamorous answer.",
+    category: "Lifestyle",
+    author: "StoryBuzz Team",
     publishedAt: "2026-12-04",
     readMinutes: 4,
-    gradient: "from-amber-500 to-orange-700",
+    gradient: "from-pink-400 to-rose-600",
+    emoji: "✨",
+    health: true,
     body: [
-      "Tooth sensitivity usually happens when the protective enamel layer thins or the gum recedes, exposing the softer dentin underneath. Tiny channels in dentin connect to the nerve, so cold, hot, sweet, or acidic foods can trigger a short, sharp pain.",
-      "Common contributors include brushing too hard, grinding teeth, frequent acidic drinks, gum recession, worn fillings, and recent dental work. Sensitivity after a filling or cleaning often settles within a few weeks.",
-      "Desensitizing toothpaste can help some people when used consistently, and gentler brushing with a soft brush reduces further wear. Limiting very acidic drinks and rinsing with water afterward also helps protect enamel.",
-      "Get sensitivity checked promptly if it is severe, lasts long after the trigger is gone, affects one specific tooth, or comes with swelling, a bad taste, or pain when biting. Those signs can point to decay, a crack, or infection that home care cannot fix.",
+      "Pimple patches look like tiny stickers, and the satisfying videos suggest they vacuum spots away overnight. The reality is less dramatic but still useful: they are small pieces of hydrocolloid dressing, a material hospitals have used on wounds for decades.",
+      "## What the patch actually does",
+      "Hydrocolloid absorbs fluid. Placed on a whitehead that has come to a head, the patch draws out pus and oil, turning white and puffy as it works. It also seals the spot off from your fingers — and stopping picking and squeezing is honestly half the benefit, since picking is what causes many scars and dark marks.",
+      "Patches work best on surface whiteheads. They do little for deep, painful, under-the-skin cysts, because there is no fluid near the surface to absorb, and they will not prevent new spots from forming elsewhere.",
+      "## How to use one properly",
+      "Cleanse the skin, pat it completely dry, then stick the patch on bare skin before moisturizer or makeup — creams stop it adhering. Leave it on for at least six hours, or overnight, and replace it when it turns white. If a patch contains added ingredients like salicylic acid or tea tree, check the label, especially if your skin is sensitive.",
+      "## When a spot needs more than a sticker",
+      "A single occasional pimple is normal. But widespread, painful, or scarring acne, spots that leave deep marks, or breakouts that do not improve with gentle over-the-counter care are worth discussing with a dermatologist. Prescription treatments exist that patches cannot replace.",
+      "Bottom line: pimple patches are a genuinely helpful tool for whiteheads and for keeping hands off your face. Just do not expect them to perform the magic the videos imply.",
     ],
   },
   {
-    slug: "teeth-whitening-myths",
-    title: "Teeth Whitening Myths: What Actually Works and What to Skip",
+    slug: "why-movie-trailers-sound-the-same",
+    title: "Why Movie Trailers All Sound the Same: The Voice Behind 'In a World…'",
     excerpt:
-      "Lemon juice, charcoal, and miracle strips promise a lot. Here is a realistic look at whitening options and their limits.",
-    category: "Smile Care",
-    author: "Trendzee Team",
+      "For decades, one man's voice narrated thousands of trailers. The story of Don LaFontaine explains why every trailer used to start the same way.",
+    category: "Entertainment",
+    author: "StoryBuzz Team",
+    publishedAt: "2026-12-04",
+    readMinutes: 4,
+    gradient: "from-slate-600 to-zinc-900",
+    emoji: "🎬",
+    body: [
+      "You know the voice even if you do not know the name. Deep, dramatic, and beginning with three famous words: 'In a world…' For roughly thirty years, that voice belonged largely to one man — Don LaFontaine, who narrated an estimated 5,000 movie trailers.",
+      "## An accidental career",
+      "LaFontaine started as a recording engineer in the 1960s. One day in 1964, a voice actor failed to show up for a trailer session, and LaFontaine stepped into the booth himself to keep the job on schedule. The studio liked what it heard. Within a few years, narrating trailers was his full-time work.",
+      "At his peak he was recording dozens of promos a day, sometimes shuttling between studios by limousine so he could voice a trailer, a TV spot, and a network promo in the same afternoon. His voice sold everything from horror films to family comedies.",
+      "## Why 'in a world'?",
+      "LaFontaine explained that trailers have very little time to establish a setting. 'In a world…' was a shortcut: three words that told the audience to leave their own reality and enter the film's. It became so associated with him that it turned into a parody staple — and he happily parodied himself, including in insurance commercials late in his career.",
+      "## The sound changed",
+      "LaFontaine died in 2008, and trailer style shifted with the times. Modern trailers lean on music, sound effects, and snippets of dialogue rather than a booming narrator. The 'in a world' era is mostly over, which is why older trailers now sound instantly dated — and instantly nostalgic.",
+      "Next time a trailer starts with a single piano note and a whispered line of dialogue, remember there was an era when one voice could sell you any movie on Earth in fifteen seconds.",
+    ],
+  },
+  {
+    slug: "wombat-cube-poop",
+    title: "Wombat Poop Is Cube-Shaped. Scientists Finally Know Why",
+    excerpt:
+      "Yes, really — wombats produce neat little cubes and stack them to mark territory. The physics of how took researchers years to figure out.",
+    category: "Viral",
+    author: "StoryBuzz Team",
     publishedAt: "2026-12-03",
     readMinutes: 4,
-    gradient: "from-fuchsia-500 to-purple-700",
+    gradient: "from-orange-500 to-amber-800",
+    emoji: "🟫",
     body: [
-      "Teeth naturally vary in shade, and enamel is slightly translucent, so no product can safely make every smile the same bright white. Realistic expectations are the starting point for any whitening decision.",
-      "Whitening toothpastes mostly remove surface stains through mild abrasives; they do not change the deeper color of the tooth. Bleaching products with peroxide, used as directed, can lighten teeth more noticeably, but they can also cause temporary sensitivity and gum irritation.",
-      "Home remedies involving lemon juice, vinegar, or baking soda scrubs are a poor idea. Acids soften enamel, and aggressive scrubbing can wear it away, which can make teeth look more yellow over time and increase sensitivity. Charcoal products are similarly abrasive and their benefits are not well supported.",
-      "Whitening does not work on crowns, veneers, or fillings, so existing dental work may end up a different shade. If you are considering whitening, a dentist can check for decay or gum problems first and explain which option fits your teeth.",
+      "Wombats, the sturdy burrowing marsupials of Australia, are famous for two things: being surprisingly fast, and producing cube-shaped droppings. A wombat can produce around a hundred of these little cubes in a night, often arranged in stacks on rocks and logs.",
+      "## Why cubes?",
+      "The stacks are territory markers — wombat signposts that say 'I live here.' Cubes are practical for the job because they do not roll away. A round dropping on a sloped rock would tumble off; a cube stays where it was placed, keeping the message in position.",
+      "## How does a body make a cube?",
+      "That question puzzled scientists for years, because there is no cube-shaped exit. In 2018, researchers studying wombat intestines found the answer: the final section of the intestine has regions of differing elasticity. Stiffer and stretchier bands squeeze the drying droppings unevenly as they move through, molding flat sides and corners before they come out.",
+      "The work was unusual enough to win the team an Ig Nobel Prize in Physics in 2019 — the award for research that makes people laugh, then think. It also interested engineers, because forming cubes inside a soft tube, without a mold, is a manufacturing trick humans would like to copy.",
+      "## More wombat toughness",
+      "Cubes aside, wombats are built like small tanks. Their rear ends are mostly cartilage and bone, which they use to block burrow entrances against predators. They can run up to 40 km/h in short bursts despite their round shape.",
+      "Nature rarely does geometry for fun. In the wombat's case, the cube is a billboard — and it works because it stays put.",
     ],
   },
   {
-    slug: "signs-you-should-see-a-dentist",
-    title: "7 Signs You Should See a Dentist Soon, Not Someday",
+    slug: "hachiko-dog-who-waited",
+    title: "Hachikō: The Dog Who Waited at the Station for Nine Years",
     excerpt:
-      "Pain is the obvious signal, but bleeding gums, bad breath that will not clear, and sensitivity that lingers also deserve attention.",
-    category: "Dental Tips",
-    author: "Trendzee Team",
+      "Every evening, a professor's dog met him at Shibuya Station. After the professor died, the dog kept coming back — for nearly a decade.",
+    category: "Stories",
+    author: "StoryBuzz Team",
+    publishedAt: "2026-12-03",
+    readMinutes: 5,
+    gradient: "from-red-500 to-rose-800",
+    emoji: "🐕",
+    body: [
+      "In 1924, Hidesaburō Ueno, a professor at Tokyo Imperial University, adopted an Akita puppy named Hachikō. As the dog grew, a routine formed: each morning Hachikō walked with the professor to Shibuya Station, and each evening he returned to the station entrance to meet the train home.",
+      "The routine lasted about a year. In May 1925, Professor Ueno suffered a brain hemorrhage at work and died. He never came back on the evening train.",
+      "## Nine years of waiting",
+      "Hachikō was given to new owners, but he kept escaping and returning to Shibuya Station, appearing at the entrance around the time the professor's train used to arrive. Commuters who had seen the pair together recognized him and began feeding him. For nine years, through rain and snow, the dog showed up and waited.",
+      "In 1932, a newspaper article about Hachikō made him famous across Japan. His loyalty became a national symbol, taught to schoolchildren as an example of devotion. A bronze statue of him was erected at Shibuya Station in 1934 — and Hachikō himself attended the unveiling.",
+      "## After Hachikō",
+      "Hachikō died in March 1935, at about age 11. His statue still stands at Shibuya Station and is one of Tokyo's most famous meeting points; 'meet at Hachikō' is an instruction millions of people have given. The original statue was melted down for the war effort in 1944, but a new one was cast in 1948 and stands there today.",
+      "Stories about loyal dogs exist everywhere, but Hachikō's is documented in photographs, newspapers, and a statue you can visit. That is why, ninety years on, strangers still leave flowers for a dog who simply kept his appointment.",
+    ],
+  },
+  {
+    slug: "small-kitchen-storage-tricks",
+    title: "Small Kitchen, Big Calm: 7 Storage Tricks That Actually Work",
+    excerpt:
+      "No renovation, no expensive organizers. These simple changes make a cramped kitchen feel twice the size.",
+    category: "Lifestyle",
+    author: "StoryBuzz Team",
     publishedAt: "2026-12-02",
     readMinutes: 4,
-    gradient: "from-rose-500 to-red-700",
+    gradient: "from-teal-500 to-emerald-800",
+    emoji: "🍳",
     body: [
-      "Tooth pain that keeps you awake, throbs, or gets worse when you bite down should never be waited out. Pain usually means decay, infection, or damage that will not repair itself.",
-      "Bleeding gums every time you brush or floss, gums that look swollen or pulled back, and persistent bad breath can be signs of gum disease. Caught early, gum problems are far easier to manage.",
-      "Sensitivity that lingers long after hot or cold food, a tooth that feels loose, sores in the mouth that do not heal within about two weeks, and swelling of the gum, cheek, or jaw all warrant a prompt appointment. Facial swelling with fever or difficulty swallowing needs urgent care.",
-      "Even without symptoms, regular checkups and cleanings matter because early decay and gum disease often cause no pain at all. How often you need visits depends on your individual risk, which your dentist can advise on.",
+      "A small kitchen is not really a space problem — it is a visibility and access problem. If you can see what you own and reach it in one motion, cooking stops feeling like a battle. These seven changes cost little and work in almost any kitchen.",
+      "## 1. Decant the staples you use daily",
+      "Rice, flour, pasta, and lentils in clear, stackable jars free up the awkward half-empty bags that swallow shelf space. Square containers stack better than round ones and waste no corners.",
+      "## 2. Use the inside of cabinet doors",
+      "A slim rack or a few adhesive hooks inside a door holds measuring spoons, pot lids, or spice packets that otherwise rattle around in drawers. It is storage you already own.",
+      "## 3. Go vertical with a second shelf",
+      "A simple wire shelf riser doubles a cabinet's usable height for mugs, bowls, and cans. Most cabinets waste the top half of every shelf; risers fix that for a few dollars.",
+      "## 4. Group by job, not by type",
+      "Keep everything for tea and coffee in one zone, baking items in another, and daily cooking tools beside the stove. Zones mean fewer steps and fewer open cabinets while you cook.",
+      "## 5. Hang what you reach for most",
+      "A rail with hooks under a cabinet or on a wall keeps ladles, whisks, and pans in sight and off the counter. Counter space is the scarcest resource in a small kitchen — defend it.",
+      "## 6. One in, one out",
+      "Small kitchens punish duplicates. If a new gadget comes in, something similar leaves. The rule sounds strict, but it is what keeps the system from collapsing back into clutter within a month.",
+      "## 7. Clear the counters nightly",
+      "Five minutes before bed: dishes away, surfaces wiped, tomorrow's mug out. Waking up to a clear counter makes the whole room feel bigger, and it is the habit that protects all the others.",
     ],
   },
   {
-    slug: "foods-that-help-and-hurt-your-teeth",
-    title: "Foods That Help Your Teeth, and the Habits That Hurt Them",
+    slug: "earworm-song-stuck-in-head",
+    title: "Why One Song Gets Stuck in Everyone's Head",
     excerpt:
-      "It is not only sugar. How often you snack and sip matters as much as what is on the plate.",
-    category: "Oral Health",
-    author: "Trendzee Team",
+      "Earworms are not random. Researchers have found the musical recipe that makes a tune loop in your brain for hours.",
+    category: "Entertainment",
+    author: "StoryBuzz Team",
+    publishedAt: "2026-12-02",
+    readMinutes: 4,
+    gradient: "from-violet-500 to-indigo-800",
+    emoji: "🎵",
+    body: [
+      "You hear four notes in a shop, and three hours later the song is still looping while you try to work. Scientists call this involuntary musical imagery — everyone else calls it an earworm — and it happens to the vast majority of people at least once a week.",
+      "## The earworm recipe",
+      "Researchers who studied thousands of reported earworms found common ingredients: a fairly fast tempo, a simple and repetitive melody, and a distinctive twist — an unexpected interval or rhythm that makes the tune stand out from ordinary pop patterns. Songs that are easy to sing but slightly unusual are the stickiest.",
+      "Familiarity matters too. A song you have heard many times, or one tied to a memory or a word you just read, is far more likely to start looping. Your brain is essentially rehearsing a pattern it already knows.",
+      "## Why the loop will not stop",
+      "One theory is that the brain dislikes unfinished patterns. An earworm usually loops a fragment — the chorus, not the whole song — and the mind keeps replaying it as if trying to complete it. Being tired, stressed, or doing a low-focus task makes loops more likely, because the mind has spare capacity to fill.",
+      "## How to evict one",
+      "Studies suggest a few things help: listening to the full song once, engaging with a moderately demanding task like a puzzle or an anagram, or chewing gum, which interferes with the silent rehearsal of the tune. Replacing it with another song works too — though you may simply trade one earworm for another.",
+      "Earworms are annoying, but they are also a sign of a healthy musical memory. Your brain learned the pattern so well it can play it back uninvited. The trick is giving it something better to do.",
+    ],
+  },
+  {
+    slug: "dry-skin-in-winter",
+    title: "Why Your Skin Feels Dry in Winter — and What Actually Helps",
+    excerpt:
+      "Cold air outside, heating inside, and suddenly everything itches. Here is what winter does to skin and the simple routine that fixes most of it.",
+    category: "Lifestyle",
+    author: "StoryBuzz Team",
+    publishedAt: "2026-12-01",
+    readMinutes: 4,
+    gradient: "from-cyan-500 to-blue-800",
+    emoji: "❄️",
+    health: true,
+    body: [
+      "Winter skin problems follow a predictable pattern: tight cheeks, flaky patches, itchy shins, and hands that crack at the knuckles. The cause is mostly physics. Cold outdoor air holds little moisture, and indoor heating dries the air further, so water evaporates from your skin faster than your skin barrier can replace it.",
+      "## The barrier, briefly",
+      "Healthy skin holds water in with a barrier of oils and cells. When that barrier is stripped — by harsh cleansers, very hot showers, or dry air — water escapes and irritants get in. The result is dryness, sensitivity, and sometimes eczema flare-ups.",
+      "## What actually helps",
+      "Shorten showers and turn the temperature down; hot water dissolves skin oils. Use a gentle, fragrance-free cleanser, and moisturize within a few minutes of bathing, while skin is still slightly damp, to seal water in. Thicker creams and ointments with ingredients like ceramides, glycerin, or petrolatum generally outperform thin lotions in winter.",
+      "A humidifier in the bedroom can help if indoor air is very dry. For hands, moisturize after every wash and consider cotton gloves over cream at night if knuckles are cracking. Do not forget sunscreen on bright winter days — UV reflects off snow and still ages skin.",
+      "## When to get checked",
+      "See a doctor or dermatologist if dryness comes with bleeding cracks that do not heal, weeping or crusting patches, signs of infection, or itching severe enough to disturb sleep. Conditions like eczema and psoriasis often worsen in winter and may need prescription treatment.",
+      "Most winter dryness, though, responds to boring consistency: gentler washing, thicker moisturizer, applied often. Your skin barrier rebuilds itself — it just needs you to stop stripping it while it works.",
+    ],
+  },
+  {
+    slug: "ten-minute-morning-routine",
+    title: "The 10-Minute Morning Routine That Actually Sticks",
+    excerpt:
+      "Forget 5 a.m. ice baths. A short, realistic routine beats an ambitious one you abandon by Thursday.",
+    category: "Lifestyle",
+    author: "StoryBuzz Team",
     publishedAt: "2026-12-01",
     readMinutes: 3,
-    gradient: "from-lime-600 to-green-800",
+    gradient: "from-yellow-400 to-amber-600",
+    emoji: "☀️",
     body: [
-      "Mouth bacteria feed on sugars and produce acid that attacks enamel. That is why frequency matters: sipping a sweet drink slowly over an hour exposes teeth to acid far longer than drinking it with a meal.",
-      "Sticky sweets, dried fruit, and starchy snacks that cling to teeth can be as much of a problem as candy. Acidic drinks such as soda, energy drinks, and citrus juices also soften enamel directly, even in sugar-free versions.",
-      "On the helpful side, water is the best everyday drink, and rinsing with water after meals helps clear food and acid. Crunchy vegetables, cheese, and plain yogurt are commonly cited as tooth-friendlier choices, and chewing sugar-free gum after eating can stimulate saliva, which naturally helps neutralize acid.",
-      "You do not need a perfect diet for healthy teeth. Reducing how often teeth meet sugar and acid, drinking water through the day, and keeping up brushing and flossing covers most of the ground.",
-    ],
-  },
-  {
-    slug: "electric-vs-manual-toothbrush",
-    title: "Electric vs Manual Toothbrush: Which One Should You Choose?",
-    excerpt:
-      "Both can clean well. The real difference is technique, consistency, and what helps you brush for the full two minutes.",
-    category: "Tooth Care",
-    author: "Trendzee Team",
-    publishedAt: "2026-11-30",
-    readMinutes: 3,
-    gradient: "from-indigo-500 to-violet-800",
-    body: [
-      "A manual toothbrush used with good technique for two minutes, twice a day, cleans teeth effectively. Its weakness is human: most people brush for less time than they think and miss the same spots every day.",
-      "Electric brushes do much of the motion for you, and many include timers that help you reach two minutes and pressure sensors that warn when you push too hard. Studies generally find powered brushes remove somewhat more plaque on average, largely because they make consistent technique easier.",
-      "Electric brushes cost more upfront and need replacement heads, while manual brushes are cheap and travel-friendly. Either way, soft bristles and fluoride toothpaste matter more than the handle.",
-      "If you have braces, limited hand mobility, or a habit of brushing too hard, an electric brush is often worth it. If your manual routine is consistent and your checkups are clean, there is no need to switch.",
-    ],
-  },
-  {
-    slug: "keeping-your-smile-bright-between-cleanings",
-    title: "Keeping Your Smile Bright Between Dental Cleanings",
-    excerpt:
-      "Professional cleaning resets the clock. These everyday habits slow down stains and tartar until your next visit.",
-    category: "Smile Care",
-    author: "Trendzee Team",
-    publishedAt: "2026-11-29",
-    readMinutes: 3,
-    gradient: "from-cyan-500 to-sky-700",
-    body: [
-      "A professional cleaning removes tartar and surface stains that home care cannot shift. How fast they return depends mostly on daily habits and the foods and drinks you have most often.",
-      "Coffee, tea, red wine, and tobacco are well-known stain sources. You do not have to give them up entirely, but rinsing with water afterward and not letting them sit on teeth for hours makes a visible difference over months.",
-      "Plaque left undisturbed hardens into tartar, which only professional instruments can remove. Brushing twice daily and cleaning between teeth keeps plaque soft and removable, so each cleaning starts from a better baseline.",
-      "Avoid the temptation to scrub harder for a brighter smile. Aggressive brushing wears enamel and gums without removing deep stain. Gentle, consistent care plus regular cleanings is the combination that actually keeps a smile looking its best.",
+      "Most morning routines fail for the same reason diets do: they are designed for a perfect version of you. A routine that survives real life has to be short, forgiving, and attached to things you already do. Ten minutes is enough.",
+      "## Minutes 0–2: light and water",
+      "Open the curtains or step outside briefly, and drink a glass of water. Daylight is the strongest signal for your body clock, and it does more for alertness than scrolling in bed. Keep the phone face-down until these two minutes are done.",
+      "## Minutes 2–5: move a little",
+      "Stretch, walk around the block, or do a few bodyweight movements — whatever you will genuinely repeat. The goal is not fitness; it is telling your body the day has started. Three easy minutes beat a heroic workout you skip.",
+      "## Minutes 5–8: one clear priority",
+      "Write down the single most important thing for today, plus two smaller tasks. A short written list ends the low-level anxiety of holding everything in your head, and finishing the top item makes the day feel won early.",
+      "## Minutes 8–10: set up the first step",
+      "Lay out what the first task needs — open the document, put the gym bag by the door, set the pan on the stove. Starting is the hard part; a prepared first step removes the friction.",
+      "## The rule that makes it stick",
+      "Never miss twice. A bad morning happens; two in a row becomes the new pattern. On rough days, do the two-minute version — light, water, one priority — and count it as kept. Consistency at 60 percent beats perfection for a week.",
     ],
   },
 ];
