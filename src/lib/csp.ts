@@ -40,7 +40,10 @@ export function buildContentSecurityPolicy(nonce: string): string {
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self' https:",
-    "frame-src https:",
+    // 'self' allows the srcdoc iframes that isolate desktop
+    // banner units (each with its own atOptions); https: allows
+    // the advertiser creatives those loaders frame.
+    "frame-src 'self' https:",
     "frame-ancestors 'none'",
     ...(process.env.NODE_ENV === "development"
       ? []

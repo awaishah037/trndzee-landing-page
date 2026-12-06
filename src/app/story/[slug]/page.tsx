@@ -74,7 +74,8 @@ export default async function StoryPage({ params }: StoryPageProps) {
   return (
     <div className="flex min-h-screen flex-col bg-[var(--background)] text-[var(--ink)]">
       <SiteHeader active={categorySlug(article.category)} />
-      <main className="mx-auto w-full max-w-3xl flex-1 px-5 sm:px-8">
+      <main className="mx-auto w-full max-w-3xl flex-1 px-5 sm:px-8 xl:max-w-6xl">
+        <div className="xl:grid xl:grid-cols-[minmax(0,48rem)_160px] xl:justify-center xl:gap-10">
         <article className="py-10 sm:py-14">
           <Link
             href={`/category/${categorySlug(article.category)}`}
@@ -102,6 +103,8 @@ export default async function StoryPage({ params }: StoryPageProps) {
             </span>
           </div>
 
+          <AdSlot slot="banner728x90" />
+
           <div className="mt-10 space-y-6 text-[17px] leading-8 text-[var(--ink)]/90">
             {first ? <p>{first}</p> : null}
             {second ? <p>{second}</p> : null}
@@ -125,8 +128,17 @@ export default async function StoryPage({ params }: StoryPageProps) {
             </p>
           </aside>
 
+          <AdSlot slot="banner468x60" />
+
           <AdSlot slot="banner300x250" />
         </article>
+
+        <aside aria-label="Advertisement" className="hidden xl:block">
+          <div className="sticky top-24 py-14">
+            <AdSlot slot="banner160x600" />
+          </div>
+        </aside>
+        </div>
 
         <section aria-label="Related stories" className="pb-4">
           <h2 className="text-2xl font-bold tracking-tight">More stories</h2>

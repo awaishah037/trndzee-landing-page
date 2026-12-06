@@ -62,6 +62,8 @@ export default function HomePage() {
           </div>
         </section>
 
+        <AdSlot slot="banner728x90" />
+
         <section aria-label="Featured story" className="pb-4">
           <ArticleCard article={featured} />
         </section>
@@ -76,6 +78,8 @@ export default function HomePage() {
             ))}
           </div>
         </section>
+
+        <AdSlot slot="banner468x60" />
 
         <AdSlot slot="banner320x50" />
       </main>
