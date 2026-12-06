@@ -63,9 +63,9 @@ export function categoryBySlug(slug: string) {
 export const articles: Article[] = [
   {
     slug: "octopus-three-hearts-blue-blood",
-    title: "An Octopus Has Three Hearts — and Its Blood Is Blue",
+    title: "This Animal Has THREE Hearts and Blue Blood — and That's Not Even the Weirdest Part",
     excerpt:
-      "It sounds made up, but it is real biology. Here is why an octopus needs three hearts and why its blood runs blue instead of red.",
+      "Two-thirds of its brain is in its arms, its heart stops when it swims, and its blood is blue. Wait until you hear why it needs three hearts at all.",
     category: "Viral",
     author: "StoryBuzz Team",
     publishedAt: "2026-12-06",
@@ -87,9 +87,9 @@ export const articles: Article[] = [
   },
   {
     slug: "man-who-planted-a-forest",
-    title: "The Man Who Planted a Forest, One Tree at a Time",
+    title: "He Started Planting Trees as a Teenager. 40 Years Later, Elephants Moved Into His Forest",
     excerpt:
-      "In 1979, a teenager in Assam started planting trees on a barren sandbar. Decades later, his forest is bigger than many city parks — and elephants live in it.",
+      "Officials told him nothing would grow there. He planted anyway — by hand, for decades. What they found when they finally followed the elephants in stunned everyone.",
     category: "Stories",
     author: "StoryBuzz Team",
     publishedAt: "2026-12-06",
@@ -111,9 +111,9 @@ export const articles: Article[] = [
   },
   {
     slug: "honey-never-spoils",
-    title: "Honey Never Really Spoils — Pots Thousands of Years Old Are Still Edible",
+    title: "3,000-Year-Old Honey Found in Egyptian Tombs Is Still Edible. Here's Why It Never Spoils",
     excerpt:
-      "Archaeologists have found sealed honey in ancient Egyptian tombs that is still good. The chemistry behind it is genuinely remarkable.",
+      "Archaeologists opened sealed pots from ancient tombs and the honey inside was still good. The reason it outlives everything else in your kitchen is pure chemistry.",
     category: "Viral",
     author: "StoryBuzz Team",
     publishedAt: "2026-12-05",
@@ -134,9 +134,9 @@ export const articles: Article[] = [
   },
   {
     slug: "grace-darling-lighthouse-rescue",
-    title: "She Rowed Into a Storm: The Lighthouse Keeper's Daughter Who Became a Hero",
+    title: "She Was Only 22 When She Rowed Into a Storm — What She Did Next Made Her a National Hero",
     excerpt:
-      "In 1838, 22-year-old Grace Darling spotted a shipwreck from her lighthouse window and rowed out through a gale with her father. Britain never forgot it.",
+      "A ship split in two on the rocks. The lifeboat couldn't launch. So the lighthouse keeper's daughter grabbed the oars and rowed straight into the gale.",
     category: "Stories",
     author: "StoryBuzz Team",
     publishedAt: "2026-12-05",
@@ -158,9 +158,9 @@ export const articles: Article[] = [
   },
   {
     slug: "pimple-patches-do-they-work",
-    title: "Pimple Patches: Do Those Little Stickers Actually Work?",
+    title: "Those Viral Pimple Patches Everyone's Wearing: Genius or Gimmick?",
     excerpt:
-      "They are all over social media, but what do hydrocolloid patches really do to a spot? Here is the honest, unglamorous answer.",
+      "The overnight videos look like magic. The real answer is less glamorous — but the patches do one thing surprisingly well, and most people use them wrong.",
     category: "Lifestyle",
     author: "StoryBuzz Team",
     publishedAt: "2026-12-04",
@@ -182,9 +182,9 @@ export const articles: Article[] = [
   },
   {
     slug: "why-movie-trailers-sound-the-same",
-    title: "Why Movie Trailers All Sound the Same: The Voice Behind 'In a World…'",
+    title: "One Man Voiced 5,000 Movie Trailers — and You Definitely Know His Voice",
     excerpt:
-      "For decades, one man's voice narrated thousands of trailers. The story of Don LaFontaine explains why every trailer used to start the same way.",
+      "'In a world…' For 30 years, that booming voice belonged to one man who got the job by accident. Here's why every trailer sounded exactly the same.",
     category: "Entertainment",
     author: "StoryBuzz Team",
     publishedAt: "2026-12-04",
@@ -205,9 +205,9 @@ export const articles: Article[] = [
   },
   {
     slug: "wombat-cube-poop",
-    title: "Wombat Poop Is Cube-Shaped. Scientists Finally Know Why",
+    title: "This Animal Poops Perfect Cubes and Stacks Them Like Bricks. Scientists Finally Know How",
     excerpt:
-      "Yes, really — wombats produce neat little cubes and stack them to mark territory. The physics of how took researchers years to figure out.",
+      "Around 100 cubes a night, neatly stacked on rocks — and there's no cube-shaped exit. The answer inside its intestines won a physics prize.",
     category: "Viral",
     author: "StoryBuzz Team",
     publishedAt: "2026-12-03",
@@ -228,9 +228,9 @@ export const articles: Article[] = [
   },
   {
     slug: "hachiko-dog-who-waited",
-    title: "Hachikō: The Dog Who Waited at the Station for Nine Years",
+    title: "His Owner Never Came Home. This Dog Waited at the Station for 9 Years Anyway",
     excerpt:
-      "Every evening, a professor's dog met him at Shibuya Station. After the professor died, the dog kept coming back — for nearly a decade.",
+      "Every evening he met the train. Then one day his owner didn't get off — and the dog kept showing up, in rain and snow, for nearly a decade.",
     category: "Stories",
     author: "StoryBuzz Team",
     publishedAt: "2026-12-03",
@@ -250,9 +250,9 @@ export const articles: Article[] = [
   },
   {
     slug: "small-kitchen-storage-tricks",
-    title: "Small Kitchen, Big Calm: 7 Storage Tricks That Actually Work",
+    title: "Your Tiny Kitchen Isn't the Problem — These 7 Tricks Make It Feel Twice as Big",
     excerpt:
-      "No renovation, no expensive organizers. These simple changes make a cramped kitchen feel twice the size.",
+      "No renovation, no expensive organizers. The real issue is visibility, and these seven small changes fix it faster than you'd expect.",
     category: "Lifestyle",
     author: "StoryBuzz Team",
     publishedAt: "2026-12-02",
@@ -279,9 +279,9 @@ export const articles: Article[] = [
   },
   {
     slug: "earworm-song-stuck-in-head",
-    title: "Why One Song Gets Stuck in Everyone's Head",
+    title: "That Song Stuck in Your Head? There's a Scientific Reason It Won't Leave",
     excerpt:
-      "Earworms are not random. Researchers have found the musical recipe that makes a tune loop in your brain for hours.",
+      "Four notes in a shop, still looping three hours later. Researchers found the exact recipe that makes a tune impossible to shake — and how to evict it.",
     category: "Entertainment",
     author: "StoryBuzz Team",
     publishedAt: "2026-12-02",
@@ -302,9 +302,9 @@ export const articles: Article[] = [
   },
   {
     slug: "dry-skin-in-winter",
-    title: "Why Your Skin Feels Dry in Winter — and What Actually Helps",
+    title: "Your Skin Isn't 'Just Dry' — Winter Is Doing This to It (and Here's What Actually Helps)",
     excerpt:
-      "Cold air outside, heating inside, and suddenly everything itches. Here is what winter does to skin and the simple routine that fixes most of it.",
+      "Tight cheeks, itchy shins, cracking knuckles every winter? It's not bad luck, it's physics — and the fix is simpler than the expensive creams suggest.",
     category: "Lifestyle",
     author: "StoryBuzz Team",
     publishedAt: "2026-12-01",
@@ -326,9 +326,9 @@ export const articles: Article[] = [
   },
   {
     slug: "ten-minute-morning-routine",
-    title: "The 10-Minute Morning Routine That Actually Sticks",
+    title: "Forget 5 A.M. Ice Baths: This 10-Minute Morning Routine Is the One People Actually Keep",
     excerpt:
-      "Forget 5 a.m. ice baths. A short, realistic routine beats an ambitious one you abandon by Thursday.",
+      "Ambitious routines die by Thursday. This short, forgiving one survives real life — and the last rule is the reason it actually sticks.",
     category: "Lifestyle",
     author: "StoryBuzz Team",
     publishedAt: "2026-12-01",
