@@ -64,6 +64,12 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       <SiteHeader active={found.slug} />
       <main className="mx-auto w-full max-w-2xl px-4">
         <h1 className="mt-4 text-2xl font-bold">{found.name}</h1>
+        {found.slug === "dating" ? (
+          <p className="mt-2 font-bold text-red-700">
+            18+ ADULTS ONLY — dating, romance and intimacy stories for
+            grown-ups. No explicit content.
+          </p>
+        ) : null}
         <AdSlot slot="banner728x90" />
         {items.map((article) => (
           <ArticleCard key={article.slug} article={article} />

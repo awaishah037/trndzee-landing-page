@@ -15,6 +15,14 @@ export const articleImages: Record<string, string> = {
   "earworm-song-stuck-in-head": px(3756959),
   "dry-skin-in-winter": px(7321657),
   "ten-minute-morning-routine": px(34012814),
+  "texting-signs-they-want-you-18": px(1852382),
+  "first-date-dinner-mistakes-18": px(5638732),
+  "intimacy-communication-couples-18": px(888899),
+  "wedding-night-expectations-18": px(2253842),
+  "ex-texts-after-breakup-18": px(3755755),
+  "romantic-gestures-that-work-18": px(935789),
+  "attraction-signs-body-language-18": px(6147369),
+  "honeymoon-romance-tips-18": px(1024993),
 };
 
 export function articleImage(slug: string): string {

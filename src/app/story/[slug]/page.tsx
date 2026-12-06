@@ -81,6 +81,11 @@ export default async function StoryPage({ params }: StoryPageProps) {
         <div className="xl:grid xl:grid-cols-[minmax(0,42rem)_160px] xl:justify-center xl:gap-8">
           <article className="py-4">
             <h1 className="text-3xl font-bold leading-tight">{article.title}</h1>
+            {article.adult ? (
+              <p className="mt-2 font-bold text-red-700">
+                18+ — Adult dating &amp; romance content for grown-ups only.
+              </p>
+            ) : null}
 
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

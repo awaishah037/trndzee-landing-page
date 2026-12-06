@@ -32,12 +32,20 @@ export const metadata: Metadata = {
 };
 
 export default function HomePage() {
+  const dating = articles.filter((a) => a.category === "Dating 18+");
+  const rest = articles.filter((a) => a.category !== "Dating 18+");
+  const mixed: typeof articles = [];
+  rest.forEach((a, i) => {
+    mixed.push(a);
+    if (i % 2 === 1 && dating.length) mixed.push(dating.shift()!);
+  });
+  mixed.push(...dating);
   return (
     <div>
       <SiteHeader active="home" />
       <main className="mx-auto w-full max-w-2xl px-4">
         <AdSlot slot="banner728x90" />
-        {articles.map((article, index) => (
+        {mixed.map((article, index) => (
           <Fragment key={article.slug}>
             <ArticleCard article={article} />
             {index === 2 ? <AdSlot slot="nativeBanner" /> : null}
