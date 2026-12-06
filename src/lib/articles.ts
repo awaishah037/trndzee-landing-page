@@ -69,6 +69,34 @@ export function categoryBySlug(slug: string) {
 
 export const articles: Article[] = [
   {
+    slug: "ear-wax-blocked-ear-warning-signs",
+    title: "Your Ear Feels Blocked? The Wax Mistake Almost Everyone Makes at Home",
+    excerpt:
+      "Muffled hearing, itching, a full feeling in one ear — and the cotton swab in your hand could be making the blockage worse. Here is what ear specialists actually want you to do.",
+    category: "Lifestyle",
+    author: "StoryBuzz Team",
+    publishedAt: "2026-12-06",
+    readMinutes: 4,
+    gradient: "from-amber-500 to-orange-800",
+    emoji: "👂",
+    health: true,
+    body: [
+      "It starts quietly. One ear feels full, sounds turn muffled like you are underwater, and there is an itch you cannot reach. For many people the cause is simple: earwax has built up and packed against the eardrum. And for many people, the first thing they reach for — a cotton swab — is exactly what pushed it there.",
+      "## Earwax is not dirt",
+      "Earwax, called cerumen, is made by the ear canal itself. It traps dust, slows germs, and keeps the canal skin from drying out. A healthy ear moves old wax outward on its own, a little at a time, helped by chewing and talking. Most ears never need cleaning inside at all.",
+      "Problems start when wax is pushed deeper than it can escape. Cotton swabs, hairpins, and fingers can compact wax into a plug. Hearing aids and earbuds worn for hours can also slow the natural exit. The result is a blocked feeling, ringing, itching, and sometimes dizziness.",
+      "## The mistake almost everyone makes",
+      "Digging feels satisfying, but the canal is narrow and the eardrum is thin. Pushing objects inside can scratch the canal, cause infection, or in rare cases damage the eardrum. Ear candles are also not recommended — studies show they do not remove wax and can burn the ear or drip wax inside.",
+      "## What actually helps",
+      "If the blockage is mild and you have no pain, discharge, or ear surgery history, pharmacies sell wax-softening drops that can help wax work its way out over a few days. Follow the label exactly, and stop if you feel pain.",
+      "If hearing stays muffled, a clinician can look inside with an otoscope — the lighted tool in the photo above — and remove wax safely with gentle suction, special instruments, or controlled water flushing. It is usually quick, and hearing often clears immediately once the plug is out. That sudden 'pop' back to normal sound is why ear-cleaning videos are so satisfying to watch.",
+      "## Warning signs to see a doctor promptly",
+      "Do not wait it out if you have ear pain, fluid or blood coming from the ear, fever, swelling, dizziness, or sudden hearing loss in one ear. Those can signal infection or another problem that wax drops cannot fix, and sudden hearing loss is treated as urgent.",
+      "## The simple rule",
+      "Clean only the outer ear with a damp cloth. Nothing smaller than your elbow should go inside the canal — an old saying, but a good one. If your ear feels blocked, soften, wait, and if it does not clear, let a professional look inside. Your hearing is worth more than a cotton swab.",
+    ],
+  },
+  {
     slug: "octopus-three-hearts-blue-blood",
     title: "This Animal Has THREE Hearts and Blue Blood — and That's Not Even the Weirdest Part",
     excerpt:

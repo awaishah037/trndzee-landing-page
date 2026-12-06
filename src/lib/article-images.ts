@@ -4,6 +4,7 @@ const px = (id: number) =>
   `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1200&h=675&fit=crop`;
 
 export const articleImages: Record<string, string> = {
+  "ear-wax-blocked-ear-warning-signs": px(5206945),
   "octopus-three-hearts-blue-blood": px(31329010),
   "man-who-planted-a-forest": px(1125776),
   "honey-never-spoils": px(5634210),
