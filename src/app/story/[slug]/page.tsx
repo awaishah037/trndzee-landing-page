@@ -129,7 +129,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
             <AdSlot slot="banner468x60" />
           </article>
 
-          <aside aria-label="Advertisement" className="hidden xl:block">
+          <aside aria-label="Advertisement" className="block">
             <div className="py-4">
               <AdSlot slot="banner160x600" />
               <div className="sticky top-4 mt-4">
@@ -150,7 +150,7 @@ export default async function StoryPage({ params }: StoryPageProps) {
         </ul>
       </main>
 
-      <div className="fixed inset-x-0 bottom-0 flex justify-center bg-white sm:hidden">
+      <div className="flex justify-center bg-white">
         <AdSlot slot="banner320x50" />
       </div>
 
