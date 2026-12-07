@@ -47,25 +47,20 @@
  *   src https://bauval.org/22/0a1e961dcb393216fd2d30ae797857ca
  * Banner 160x600 key 7e09a0b851af18dea7f277562b3274a2
  *   src https://bauval.org/22/7e09a0b851af18dea7f277562b3274a2
- * Each uses the same atOptions iframe code shape as above.
+ * Each uses the same atOptions code shape as above.
  *
  * Banner 160x300 (adult ads ON on this unit only, approved by
  * Awais; all other units adult OFF):
  * key 7355bf2e360804d875a14ff6bb499a32
  *   src https://bauval.org/22/7355bf2e360804d875a14ff6bb499a32
- * Same atOptions iframe code shape, height 300 width 160.
+ * Same atOptions code shape, height 300 width 160.
  *
- * The parsed fields below are rendered with next/script in
- * src/components/ad-slot.tsx so the scripts actually execute under the
- * nonce + strict-dynamic CSP in src/lib/csp.ts (raw innerHTML script
- * tags would be inert).
- *
- * Placement rule: the original 300x250 / 320x50 banners inject
- * directly and share the global `atOptions`, so only one of those
- * runs per page view (300x250 article, 320x50 homepage) — unchanged,
- * mobile fill depends on it. Desktop banners render inside isolated
- * srcdoc iframes with their own `atOptions`, load only at/above
- * their minWidth viewport, and never load on mobile.
+ * Placement rule (Adsterra support 2026-12-07: no frame): every
+ * unit is placed directly in the page DOM exactly as supplied —
+ * inline atOptions script adjacent to loader, native script with
+ * its container, popunder/social direct scripts. No frame element
+ * is created by our code. Banners share global atOptions and load
+ * sequentially; desktop banners load only at/above minWidth.
  */
 
 export type AdSlotName =

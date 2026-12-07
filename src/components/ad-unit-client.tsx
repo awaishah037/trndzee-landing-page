@@ -31,20 +31,13 @@ declare global {
 }
 
 /**
- * Sequential queue for iframe banner units.
- *
- * Every Adsterra iframe banner reads the shared global
- * `window.atOptions` when its loader executes, so banners on the
- * same page (e.g. article: 728x90 + 468x60 + 160x600 + 300x250)
- * must load one at a time: set atOptions, append the loader inside
- * its placement container, wait for the loader to run and create
- * its iframe, only then move to the next banner.
- *
- * Desktop banners previously rendered in isolated srcdoc iframes;
- * Adsterra registered zero impressions for them while the directly
- * injected original units registered impressions, so all banners
- * now use the same direct in-page injection, serialized by this
- * queue instead of iframe isolation.
+ * Sequential queue for banner units. Adsterra support (German,
+ * 2026-12-07): do not put the banner in a frame. No frame element
+ * is created by this code. Each banner is placed directly in the
+ * page DOM exactly as supplied: an inline atOptions script
+ * immediately followed by its loader script, adjacent in the
+ * placement container. Banners share global atOptions, so they
+ * load one at a time through this queue.
  */
 let bannerQueue: Promise<void> = Promise.resolve();
 
@@ -67,13 +60,15 @@ function loadBanner(
       return;
     }
 
-    window.atOptions = {
-      key: bannerKey,
-      format: "iframe",
-      height,
-      width,
-      params: {},
-    };
+    // Direct supplied code, adjacent in DOM: inline atOptions
+    // script first, loader script immediately after it.
+    const optionsScript = document.createElement("script");
+    optionsScript.dataset.adSlot = `${slot}-options`;
+    if (nonce) optionsScript.nonce = nonce;
+    optionsScript.textContent =
+      `atOptions = {'key':'${bannerKey}','format':'iframe',` +
+      `'height':${height},'width':${width},'params':{}};`;
+    host.appendChild(optionsScript);
 
     const script = document.createElement("script");
     script.src = src;
@@ -92,14 +87,12 @@ function loadBanner(
       }
     };
 
-    // The loader reads atOptions when it executes and inserts its
-    // creative iframe next to the script tag. Wait for that iframe
-    // (bounded, so a no-fill unit cannot stall the queue) before
-    // the next banner overwrites window.atOptions.
-    const waitForIframe = () => {
+    // Wait (bounded) for loader to insert its creative next to
+    // the script tags before next banner sets atOptions.
+    const waitForCreative = () => {
       const deadline = Date.now() + 2500;
       const check = () => {
-        if (host.querySelector("iframe") || Date.now() >= deadline) {
+        if (host.children.length > 2 || Date.now() >= deadline) {
           finish();
           return;
         }
@@ -108,7 +101,7 @@ function loadBanner(
       check();
     };
 
-    script.addEventListener("load", waitForIframe);
+    script.addEventListener("load", waitForCreative);
     script.addEventListener("error", finish);
     // Hard cap in case neither load nor error fires.
     window.setTimeout(finish, 6000);
@@ -120,15 +113,11 @@ function loadBanner(
 /**
  * Injects an Adsterra script at its placement in the DOM.
  *
- * next/script (afterInteractive) injects into <head>, which breaks
- * iframe banner units: their loader places the creative next to its
- * own <script> tag (document.currentScript), so a head-injected
- * banner renders nowhere near the reserved container. Appending the
- * script element inside the placement container keeps the creative
- * in the slot. Popunder/Social Bar are overlays and load once per
- * page view from <body>. Iframe banners load direct in-page,
- * serialized through the banner queue above. Desktop banners are
- * additionally gated by matchMedia, so they never load on mobile.
+ * Scripts are appended directly inside the placement container,
+ * never inside a frame. Popunder/Social Bar are parser-inserted
+ * direct scripts in the root layout. Banners load direct in-page,
+ * serialized through the queue above. Desktop banners are gated
+ * by matchMedia, so they never load on mobile.
  */
 export function AdUnitClient({
   slot,
@@ -182,7 +171,12 @@ export function AdUnitClient({
 
     const script = document.createElement("script");
     script.src = src;
-    script.async = false;
+    if (slot === "nativeBanner") {
+      script.async = true;
+      script.fetchPriority = "high";
+    } else {
+      script.async = false;
+    }
     script.dataset.cfasync = "false";
     script.dataset.adSlot = slot;
     if (nonce) {

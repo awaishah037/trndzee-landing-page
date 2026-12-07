@@ -11,7 +11,7 @@ export function buildContentSecurityPolicy(nonce: string): string {
   ].join(" ");
 
   // Adsterra monetization (stories.trendzee.info): the unit loaders
-  // (abscloud.org / bauval.org) pull creatives, iframes, images and
+  // (abscloud.org / bauval.org) pull creatives, images and
   // tracking calls from unpredictable advertiser domains, and the
   // obfuscated loaders use eval-style decoding. Restricting
   // frame/img/connect/script hosts to the loader domains left every
@@ -40,9 +40,8 @@ export function buildContentSecurityPolicy(nonce: string): string {
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self' https:",
-    // 'self' allows the srcdoc iframes that isolate desktop
-    // banner units (each with its own atOptions); https: allows
-    // the advertiser creatives those loaders frame.
+    // https: allows advertiser creatives Adsterra loaders insert
+    // directly in the page (no frame wrapping by our code).
     "frame-src 'self' https:",
     "frame-ancestors 'none'",
     ...(process.env.NODE_ENV === "development"

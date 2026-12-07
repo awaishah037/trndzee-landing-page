@@ -8,7 +8,7 @@ import { adConfig, type AdSlotName } from "@/lib/ad-config";
  *
  * Injection happens client-side at the placement (see
  * ad-unit-client.tsx): next/script afterInteractive injects into
- * <head>, and iframe banner loaders place their creative next to
+ * <head>, and banner loaders place their creative next to
  * their own script tag, so head injection left the reserved
  * containers blank.
  *
@@ -17,7 +17,7 @@ import { adConfig, type AdSlotName } from "@/lib/ad-config";
  * - nativeBanner: homepage and article pages, once per page.
  * - banner300x250: article pages only.
  * - banner320x50: homepage only.
- * All iframe banners share the global `atOptions`; they load
+ * All banners share the global `atOptions`; they load
  * direct in-page, serialized through a queue in ad-unit-client.tsx
  * so multiple banners on one page cannot clash.
  * - banner728x90 / banner468x60 / banner160x600 / banner160x300:
