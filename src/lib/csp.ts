@@ -2,7 +2,7 @@ export function createNonce(): string {
   return btoa(crypto.randomUUID());
 }
 
-export function buildContentSecurityPolicy(nonce: string): string {
+export function buildContentSecurityPolicy(_nonce?: string): string {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/$/, "");
   const supabaseOrigins = [
     "https://*.supabase.co",
@@ -22,8 +22,10 @@ export function buildContentSecurityPolicy(nonce: string): string {
   // object-src 'none', base-uri 'self'.
   const scriptSrc = [
     "'self'",
-    `'nonce-${nonce}'`,
+    // No nonce: a nonce makes browsers ignore 'unsafe-inline',
+    // which Adsterra inline atOptions scripts require.
     "https:",
+    "'unsafe-inline'",
     "'unsafe-eval'",
   ].join(" ");
 
@@ -35,7 +37,8 @@ export function buildContentSecurityPolicy(nonce: string): string {
     "font-src 'self' data: https:",
     `connect-src 'self' ${supabaseOrigins} https: wss:`,
     "media-src 'self' blob: data: https:",
-    "worker-src 'self' blob:",
+    "worker-src 'self' blob: https:",
+    "child-src 'self' blob: https:",
     "manifest-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",

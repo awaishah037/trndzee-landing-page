@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 
 import { adConfig } from "@/lib/ad-config";
 import { JsonLd } from "@/components/json-ld";
@@ -53,8 +52,7 @@ export const metadata: Metadata = {
     : {}),
 };
 
-export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const nonce = (await headers()).get("x-nonce") ?? undefined;
+export default function RootLayout({ children }: LayoutProps<"/">) {
 
   return (
     <html
@@ -66,15 +64,13 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             Adsterra supplies it, executes immediately. */}
         <script
           data-cfasync="false"
-          nonce={nonce}
           src={adConfig.popunder.src}
         />
-        <JsonLd nonce={nonce} />
+        <JsonLd />
         {children}
         {/* Social Bar: parser-inserted before body end, as supplied. */}
         <script
           data-cfasync="false"
-          nonce={nonce}
           src={adConfig.socialBar.src}
         />
       </body>
