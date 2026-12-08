@@ -34,6 +34,25 @@ const nextConfig: NextConfig = {
       },
     ],
   },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        // watch.trendzee.info root serves the landing page.
+        {
+          source: "/",
+          has: [{ type: "host", value: "watch.trendzee.info" }],
+          destination: "/watch.html",
+        },
+        // Fallback route on the stories domain.
+        {
+          source: "/watch",
+          destination: "/watch.html",
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
+  },
   async headers() {
     return [
       {
