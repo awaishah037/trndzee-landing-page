@@ -13,8 +13,8 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     min-height: 100svh;
-    font-family: Arial, Helvetica, sans-serif;
-    background: #0d0d10;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    background: linear-gradient(160deg, #0b1035 0%, #1e1b4b 45%, #4c1d95 100%);
     color: #ffffff;
     display: flex;
     flex-direction: column;
@@ -24,61 +24,82 @@
     padding: 24px;
   }
   .live {
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    background: #e11d48;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.45);
     color: #ffffff;
+    text-decoration: none;
     font-size: 13px;
     font-weight: 700;
-    letter-spacing: 1px;
-    padding: 6px 14px;
+    letter-spacing: 3px;
+    padding: 8px 20px;
     border-radius: 999px;
+    margin-bottom: 34px;
+  }
+  .live .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #22d3ee;
   }
   h1 a {
     text-decoration: none;
     display: block;
-    font-size: clamp(56px, 14vw, 110px);
-    line-height: 1.02;
-    font-weight: 900;
-    letter-spacing: -1px;
+    font-size: clamp(50px, 13vw, 104px);
+    line-height: 1.08;
+    font-weight: 800;
+    font-style: italic;
+    text-transform: uppercase;
+    letter-spacing: 1px;
   }
   h1 .top {
     display: block;
-    background: linear-gradient(90deg, #f97316, #fde68a);
+    background: linear-gradient(90deg, #22d3ee, #818cf8);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
-  h1 .bottom { display: block; color: #ffffff; }
+  h1 .bottom {
+    display: block;
+    background: linear-gradient(90deg, #f472b6, #fbbf24);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
   .btn {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    margin-top: 40px;
-    background: #ffffff;
-    color: #111111;
+    gap: 12px;
+    margin-top: 44px;
+    background: linear-gradient(90deg, #06b6d4, #8b5cf6);
+    color: #ffffff;
     text-decoration: none;
     font-size: 20px;
     font-weight: 700;
-    padding: 16px 34px;
-    border-radius: 999px;
+    letter-spacing: 0.5px;
+    padding: 18px 40px;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   }
-  .btn .play { color: #e11d48; font-size: 18px; }
   .btn:active { transform: scale(.98); }
   footer {
     position: absolute;
     bottom: 18px;
+    left: 0;
+    right: 0;
+    text-align: center;
     font-size: 12px;
-    color: #6b7280;
+    color: #a5b4fc;
   }
-  footer a { color: #9ca3af; text-decoration: none; margin: 0 8px; }
+  footer a { color: #c7d2fe; text-decoration: none; margin: 0 8px; }
 </style>
 </head>
 <body>
-<span class="live">&#9679; LIVE</span>
+<a class="live" href="https://stories.trendzee.info/"><span class="dot"></span>LIVE</a>
 <h1><a href="https://stories.trendzee.info/"><span class="top">Trending</span><span class="bottom">Videos</span></a></h1>
-<a class="btn" href="https://stories.trendzee.info/"><span class="play">&#9654;</span>Watch Full Video</a>
+<a class="btn" href="https://stories.trendzee.info/"><span>&#9654;</span>Watch Full Video</a>
 <footer>
   <a href="https://stories.trendzee.info/about">About</a>
   <a href="https://stories.trendzee.info/privacy">Privacy</a>
