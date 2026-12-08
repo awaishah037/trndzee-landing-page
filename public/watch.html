@@ -14,7 +14,7 @@
   body {
     min-height: 100svh;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
-    background: linear-gradient(160deg, #0b1035 0%, #1e1b4b 45%, #4c1d95 100%);
+    background: #000000;
     color: #ffffff;
     display: flex;
     flex-direction: column;
@@ -68,11 +68,32 @@
     background-clip: text;
     color: transparent;
   }
+  .arrows {
+    display: flex;
+    justify-content: center;
+    gap: 26px;
+    margin-top: 36px;
+    text-decoration: none;
+  }
+  .arrows svg {
+    width: 40px;
+    height: 46px;
+    animation: bounce 0.9s ease-in-out infinite;
+  }
+  .arrows svg:nth-child(2) { animation-delay: 0.15s; }
+  .arrows svg:nth-child(3) { animation-delay: 0.3s; }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(10px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .arrows svg { animation: none; }
+  }
   .btn {
     display: inline-flex;
     align-items: center;
     gap: 12px;
-    margin-top: 44px;
+    margin-top: 18px;
     background: linear-gradient(90deg, #06b6d4, #8b5cf6);
     color: #ffffff;
     text-decoration: none;
@@ -99,6 +120,11 @@
 <body>
 <a class="live" href="https://stories.trendzee.info/"><span class="dot"></span>LIVE</a>
 <h1><a href="https://stories.trendzee.info/"><span class="top">Trending</span><span class="bottom">Videos</span></a></h1>
+<a class="arrows" href="https://stories.trendzee.info/" aria-label="Watch Full Video">
+  <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M14 2h12v22h10L20 44 4 24h10z" fill="#ff1a1a"/></svg>
+  <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M14 2h12v22h10L20 44 4 24h10z" fill="#ff1a1a"/></svg>
+  <svg viewBox="0 0 40 46" aria-hidden="true"><path d="M14 2h12v22h10L20 44 4 24h10z" fill="#ff1a1a"/></svg>
+</a>
 <a class="btn" href="https://stories.trendzee.info/"><span>&#9654;</span>Watch Full Video</a>
 <footer>
   <a href="https://stories.trendzee.info/about">About</a>
