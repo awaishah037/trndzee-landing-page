@@ -226,7 +226,6 @@ export const articles: Article[] = [
       "Pick one small thing — morning coffee together, an evening walk — and keep it after the trip. Romance survives on rituals, not on destinations.",
     ],
   },
-];
   {
     slug: "second-date-signs-they-want-more-18",
     title: "18+ | The Second Date Test: 5 Signs They Want More Than Coffee",
