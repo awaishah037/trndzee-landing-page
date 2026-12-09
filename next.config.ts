@@ -16,7 +16,6 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
-  // Avoid Turbopack picking D:\Programming\2pagesite as root via parent lockfiles.
   turbopack: {
     root: process.cwd(),
   },
@@ -34,24 +33,20 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  async rewrites() {
-    return {
-      beforeFiles: [
-        // watch.trendzee.info root serves the landing page.
-        {
-          source: "/",
-          has: [{ type: "host", value: "watch.trendzee.info" }],
-          destination: "/watch.html",
-        },
-        // Fallback route on the stories domain.
-        {
-          source: "/watch",
-          destination: "/watch.html",
-        },
-      ],
-      afterFiles: [],
-      fallback: [],
-    };
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "watch.trendzee.info" }],
+        destination: "https://stories.trendzee.info/",
+        permanent: false,
+      },
+      {
+        source: "/watch",
+        destination: "https://stories.trendzee.info/",
+        permanent: false,
+      },
+    ];
   },
   async headers() {
     return [
