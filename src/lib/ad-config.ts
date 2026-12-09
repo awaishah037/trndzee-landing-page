@@ -1,133 +1,29 @@
 /**
- * Adsterra ad units for stories.trendzee.info (Approved, Active).
- * Adult ads are OFF except Banner 160x300 (adult ON, Awais
- * approved). No Smartlink / direct link.
- *
- * Original codes from Adsterra:
- *
- * Popunder:
- * <script data-cfasync="false" src="https://abscloud.org/1/69bf5e3f6a73d8a1d58a65451d5a9011"></script>
- *
- * Native Banner:
- * <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/6beaf32889f728ece5045ad5e1447303"></script>
- * <div id="container-6beaf32889f728ece5045ad5e1447303"></div>
- *
- * Social Bar:
- * <script data-cfasync="false" src="https://bauval.org/14/a38282d191ecefda2e0e73ce6c5b4003"></script>
- *
- * Banner 300x250:
- * <script>
- *   atOptions = {
- *     'key' : 'cc03aa6a13878236f8b0fc51b68b2e6a',
- *     'format' : 'iframe',
- *     'height' : 250,
- *     'width' : 300,
- *     'params' : {}
- *   };
- * </script>
- * <script data-cfasync="false" src="https://bauval.org/22/cc03aa6a13878236f8b0fc51b68b2e6a"></script>
- *
- * Banner 320x50:
- * <script>
- *   atOptions = {
- *     'key' : 'bd93abe3ebdac12c923d57ae11a6debe',
- *     'format' : 'iframe',
- *     'height' : 50,
- *     'width' : 320,
- *     'params' : {}
- *   };
- * </script>
- * <script data-cfasync="false" src="https://bauval.org/22/bd93abe3ebdac12c923d57ae11a6debe"></script>
- *
- * Desktop banners (adult OFF, added for laptop fill; mobile units
- * above already fill and are unchanged):
- * Banner 728x90 key 98bdac29dc3964dd0509570cde0f8d4a
- *   src https://bauval.org/22/98bdac29dc3964dd0509570cde0f8d4a
- * Banner 468x60 key 0a1e961dcb393216fd2d30ae797857ca
- *   src https://bauval.org/22/0a1e961dcb393216fd2d30ae797857ca
- * Banner 160x600 key 7e09a0b851af18dea7f277562b3274a2
- *   src https://bauval.org/22/7e09a0b851af18dea7f277562b3274a2
- * Each uses the same atOptions code shape as above.
- *
- * Banner 160x300 (adult ads ON on this unit only, approved by
- * Awais; all other units adult OFF):
- * key 7355bf2e360804d875a14ff6bb499a32
- *   src https://bauval.org/22/7355bf2e360804d875a14ff6bb499a32
- * Same atOptions code shape, height 300 width 160.
- *
- * Placement rule (Adsterra support 2026-12-07: no frame): every
- * unit is placed directly in the page DOM exactly as supplied —
- * inline atOptions script adjacent to loader, native script with
- * its container, popunder/social direct scripts. No frame element
- * is created by our code. Banners are plain parser-inserted scripts in DOM order;
- * no client injection, queue, or viewport gating.
+ * Adsterra ad units for dating.trendzee.info (Adult ON, category Social).
+ * Placement: parser-inserted exact codes directly in page DOM, no
+ * frame wrapping by our code (Adsterra support rule).
+ * Smartlink inserted as visible sponsored link only.
  */
-
 export type AdSlotName =
-  | "nativeBanner"
-  | "socialBar"
-  | "popunder"
-  | "banner300x250"
-  | "banner320x50"
-  | "banner728x90"
-  | "banner468x60"
-  | "banner160x600"
-  | "banner160x300";
+  | "nativeBanner" | "socialBar" | "popunder" | "banner300x250"
+  | "banner320x50" | "banner728x90" | "banner468x60"
+  | "banner160x600" | "banner160x300";
+
+export const smartlinkUrl =
+  "https://arwf.org/4/dde3e4458008a772d7197973e25a8587";
 
 export const adConfig = {
-  popunder: {
-    enabled: true,
-    src: "https://abscloud.org/1/69bf5e3f6a73d8a1d58a65451d5a9011",
-  },
-  socialBar: {
-    enabled: true,
-    src: "https://bauval.org/14/a38282d191ecefda2e0e73ce6c5b4003",
-  },
+  popunder: { enabled: true, src: "https://afders.org/1/7c0ad8c67effc127df41bc92ed26b5f4" },
+  socialBar: { enabled: true, src: "https://bicea.org/14/525834ac8cf0cae31b997251f814bbf7" },
   nativeBanner: {
     enabled: true,
-    src: "https://bauval.org/21/6beaf32889f728ece5045ad5e1447303",
-    containerId: "container-6beaf32889f728ece5045ad5e1447303",
+    src: "https://bicea.org/21/4ba2ed52ecebfe8c15e8f9b3e9055ba9",
+    containerId: "container-4ba2ed52ecebfe8c15e8f9b3e9055ba9",
   },
-  banner300x250: {
-    enabled: true,
-    key: "cc03aa6a13878236f8b0fc51b68b2e6a",
-    width: 300,
-    height: 250,
-    src: "https://bauval.org/22/cc03aa6a13878236f8b0fc51b68b2e6a",
-  },
-  banner320x50: {
-    enabled: true,
-    key: "bd93abe3ebdac12c923d57ae11a6debe",
-    width: 320,
-    height: 50,
-    src: "https://bauval.org/22/bd93abe3ebdac12c923d57ae11a6debe",
-  },
-  banner728x90: {
-    enabled: true,
-    key: "98bdac29dc3964dd0509570cde0f8d4a",
-    width: 728,
-    height: 90,
-    src: "https://bauval.org/22/98bdac29dc3964dd0509570cde0f8d4a",
-  },
-  banner468x60: {
-    enabled: true,
-    key: "0a1e961dcb393216fd2d30ae797857ca",
-    width: 468,
-    height: 60,
-    src: "https://bauval.org/22/0a1e961dcb393216fd2d30ae797857ca",
-  },
-  banner160x600: {
-    enabled: true,
-    key: "7e09a0b851af18dea7f277562b3274a2",
-    width: 160,
-    height: 600,
-    src: "https://bauval.org/22/7e09a0b851af18dea7f277562b3274a2",
-  },
-  banner160x300: {
-    enabled: true,
-    key: "7355bf2e360804d875a14ff6bb499a32",
-    width: 160,
-    height: 300,
-    src: "https://bauval.org/22/7355bf2e360804d875a14ff6bb499a32",
-  },
+  banner300x250: { enabled: true, key: "8e575fd87f6e7063e19cb903d4462957", width: 300, height: 250, src: "https://bicea.org/22/8e575fd87f6e7063e19cb903d4462957" },
+  banner320x50: { enabled: true, key: "095386cf03c2b2e085fae0468b85e3ef", width: 320, height: 50, src: "https://bicea.org/22/095386cf03c2b2e085fae0468b85e3ef" },
+  banner728x90: { enabled: true, key: "fa1992459665511bba8ac25729a78fb7", width: 728, height: 90, src: "https://bicea.org/22/fa1992459665511bba8ac25729a78fb7" },
+  banner468x60: { enabled: true, key: "394a10c12b0464a492e9f684e528b561", width: 468, height: 60, src: "https://bicea.org/22/394a10c12b0464a492e9f684e528b561" },
+  banner160x600: { enabled: true, key: "599984e8e3961144c76a875ee269fe4b", width: 160, height: 600, src: "https://bicea.org/22/599984e8e3961144c76a875ee269fe4b" },
+  banner160x300: { enabled: true, key: "6ed15991843fc5276fcab3035c778034", width: 160, height: 300, src: "https://bicea.org/22/6ed15991843fc5276fcab3035c778034" },
 } as const;
