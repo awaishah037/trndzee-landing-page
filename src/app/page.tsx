@@ -8,9 +8,9 @@ import { SiteHeader } from "@/components/site-header";
 import { articles } from "@/lib/articles";
 import { CANONICAL_LANDING_SITE_URL } from "@/lib/site";
 
-const title = "StoryBuzz | Stories, Entertainment, Lifestyle & Viral Facts";
+const title = "StoryBuzz | Dating & Romance Stories for Adults";
 const description =
-  "Curious stories, entertainment explainers, lifestyle ideas, and viral facts worth sharing — fresh reads every day on StoryBuzz.";
+  "Dating, romance and relationship stories for adults — fresh reads every day on StoryBuzz.";
 
 export const metadata: Metadata = {
   title,

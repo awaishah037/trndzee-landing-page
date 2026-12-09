@@ -9,9 +9,9 @@ import "./globals.css";
 const siteUrl = getLandingSiteUrl();
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
-const title = "StoryBuzz | Stories, Entertainment, Lifestyle & Viral Facts";
+const title = "StoryBuzz | Dating & Romance Stories for Adults";
 const description =
-  "Curious stories, entertainment explainers, lifestyle ideas, and viral facts worth sharing.";
+  "Dating, romance and relationship stories for adults.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
