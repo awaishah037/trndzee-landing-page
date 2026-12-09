@@ -2,15 +2,11 @@
  * Adsterra ad units for dating.trendzee.info (Adult ON, category Social).
  * Placement: parser-inserted exact codes directly in page DOM, no
  * frame wrapping by our code (Adsterra support rule).
- * Smartlink inserted as visible sponsored link only.
  */
 export type AdSlotName =
   | "nativeBanner" | "socialBar" | "popunder" | "banner300x250"
   | "banner320x50" | "banner728x90" | "banner468x60"
   | "banner160x600" | "banner160x300";
-
-export const smartlinkUrl =
-  "https://arwf.org/4/dde3e4458008a772d7197973e25a8587";
 
 export const adConfig = {
   popunder: { enabled: true, src: "https://afders.org/1/7c0ad8c67effc127df41bc92ed26b5f4" },
