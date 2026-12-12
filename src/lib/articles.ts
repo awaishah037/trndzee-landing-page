@@ -7,7 +7,7 @@
  * Body entries starting with "## " render as section headings.
  */
 
-export type ArticleCategory = "Dating 18+";
+export type ArticleCategory = "Dating 18+" | "Viral";
 
 export type Article = {
   slug: string;
@@ -29,6 +29,11 @@ export const categories: { name: ArticleCategory; slug: string; blurb: string }[
     name: "Dating 18+",
     slug: "dating",
     blurb: "18+ adult dating, romance, intimacy and relationship stories for grown-ups only.",
+  },
+  {
+    name: "Viral",
+    slug: "viral",
+    blurb: "Viral runway and confidence moments people are talking about.",
   },
 ];
 
@@ -272,6 +277,31 @@ export const articles: Article[] = [
       "Ten messages one morning and silence for a week feels unstable. One steady, thoughtful message most mornings builds the feeling adults actually fall for: safety.",
       "## Know when to stop",
       "If replies stay cold or stop completely, respect it. Chasing with more texts never creates attraction — dignity does. The right person will light up at your name on their screen.",
+    ],
+  },
+  {
+    slug: "elderly-woman-runway-swimwear-confidence",
+    title: "Elderly Woman Walks the Runway in Swimwear — and Her Confidence Stuns the Audience",
+    excerpt: "She held her young escort's hand, smiled at the crowd, and walked the runway like she owned it. The audience could not look away.",
+    category: "Viral",
+    author: "StoryBuzz Team",
+    publishedAt: "2026-12-12",
+    readMinutes: 3,
+    gradient: "from-rose-600 to-red-900",
+    emoji: "👑",
+    adult: true,
+    body: [
+      "A short clip from a fashion runway is going viral for one reason: confidence. An elderly woman with white hair, wearing a bright floral swimsuit, walks the red runway holding hands with a young man in a dark suit. She smiles at the crowd, holds her head high, and walks at her own pace while the audience watches and films.",
+      "## What the clip actually shows",
+      "The video shows exactly that moment and nothing more: the woman walking, smiling, and holding her escort's hand as cameras and phones follow her down the runway. The clip gives no verified information about who she is, her exact age, her health, or her personal life — and this article makes no claim about any of that.",
+      "## Why the audience reacted",
+      "Runways are usually a young person's stage, and the audience clearly did not expect to see her there. What stunned them was not an outfit or a stunt — it was how comfortable she looked. She did not rush, did not hide, and did not look away from the crowd.",
+      "## The escort beside her",
+      "The young man in the suit walks beside her for the whole walk, holding her hand and smiling. He is there as her escort for the runway moment, steadying the walk and sharing the spotlight rather than taking it.",
+      "## Confidence has no age limit",
+      "That is why the clip keeps being shared. People are used to confidence being sold as something young and polished. Here it looks completely different: an older woman enjoying her moment in front of a full room, unbothered by what anyone expected her to wear or do.",
+      "## What we are not claiming",
+      "The clip's on-screen text hints at a secret, but the video itself offers no verified facts behind that hint. There is no confirmed story beyond the runway walk itself, so this article sticks to what can actually be seen: a confident walk, a smiling audience, and a moment people cannot stop talking about.",
     ],
   },
 ];
