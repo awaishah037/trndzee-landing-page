@@ -7,7 +7,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { articles, getArticle, relatedArticles } from "@/lib/articles";
 import { articleImage } from "@/lib/article-images";
-import { CANONICAL_LANDING_SITE_URL } from "@/lib/site";
+import { getRequestSiteUrl } from "@/lib/site";
 
 type StoryPageProps = {
   params: Promise<{ slug: string }>;
@@ -26,7 +26,7 @@ export async function generateMetadata({
     return { title: "Story not found" };
   }
 
-  const url = `${CANONICAL_LANDING_SITE_URL}/story/${article.slug}`;
+  const url = `${await getRequestSiteUrl()}/story/${article.slug}`;
   const image = articleImage(article.slug);
 
   return {
@@ -82,8 +82,9 @@ export default async function StoryPage({ params }: StoryPageProps) {
           <article className="py-4">
             <h1 className="text-3xl font-bold leading-tight">{article.title}</h1>
             {article.adult ? (
-              <p className="mt-2 font-bold text-red-700">
-                18+ — Adult dating &amp; romance content for grown-ups only.
+              <p className="mt-2 text-sm text-neutral-600">
+                For adult readers.{" "}
+                <Link href="/adults-only">Adults-only notice</Link>.
               </p>
             ) : null}
 

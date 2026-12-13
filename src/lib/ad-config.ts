@@ -4,12 +4,14 @@
  * frame wrapping by our code (Adsterra support rule).
  */
 export type AdSlotName =
-  | "nativeBanner" | "socialBar" | "popunder" | "banner300x250"
+  | "nativeBanner" | "socialBar" | "banner300x250"
   | "banner320x50" | "banner728x90" | "banner468x60"
   | "banner160x600" | "banner160x300";
 
 export const adConfig = {
-  popunder: { enabled: true, src: "https://afders.org/1/7c0ad8c67effc127df41bc92ed26b5f4" },
+  // Popunder removed 2026-12-13 (audit fix): it intercepted the first
+  // click and opened adult ads, which Facebook reads as a deceptive
+  // redirect and a link-removal trigger. Banners/native/social kept.
   socialBar: { enabled: true, src: "https://bicea.org/14/525834ac8cf0cae31b997251f814bbf7" },
   nativeBanner: {
     enabled: true,

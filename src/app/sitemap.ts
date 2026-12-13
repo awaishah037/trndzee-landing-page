@@ -1,10 +1,10 @@
 import type { MetadataRoute } from "next";
 
 import { articles, categories } from "@/lib/articles";
-import { CANONICAL_LANDING_SITE_URL } from "@/lib/site";
+import { getRequestSiteUrl } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = CANONICAL_LANDING_SITE_URL;
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const siteUrl = await getRequestSiteUrl();
 
   return [
     {
@@ -45,6 +45,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${siteUrl}/terms`,
+      lastModified: new Date(),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: `${siteUrl}/adults-only`,
       lastModified: new Date(),
       changeFrequency: "yearly",
       priority: 0.3,

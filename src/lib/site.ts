@@ -35,6 +35,36 @@ export function getLandingSiteUrl(): string {
   return CANONICAL_LANDING_SITE_URL;
 }
 
+/**
+ * Hosts that serve this same article site. Only these hosts may become
+ * the canonical/og:url origin for a request; anything else falls back
+ * to the canonical stories origin.
+ */
+const KNOWN_SITE_HOSTS = new Set([
+  "stories.trendzee.info",
+  "dating.trendzee.info",
+]);
+
+/**
+ * Origin of the host actually serving this request (server only).
+ * Fixes the dating-domain mismatch: dating.trendzee.info used to serve
+ * og:url/canonical pointing at stories.trendzee.info, which Facebook
+ * reads as a mirror/duplicate domain. Falls back to the canonical
+ * origin outside a request context.
+ */
+export async function getRequestSiteUrl(): Promise<string> {
+  try {
+    const { headers } = await import("next/headers");
+    const host = (await headers()).get("host")?.split(":")[0].toLowerCase();
+    if (host && KNOWN_SITE_HOSTS.has(host)) {
+      return `https://${host}`;
+    }
+  } catch {
+    // No request context (e.g. static generation): use canonical.
+  }
+  return CANONICAL_LANDING_SITE_URL;
+}
+
 export function getVideosSiteUrl(): string {
   return (
     normalizeOrigin(process.env.NEXT_PUBLIC_VIDEOS_SITE_URL) ??

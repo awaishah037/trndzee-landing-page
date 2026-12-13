@@ -2,57 +2,60 @@ import type { Metadata } from "next";
 
 import { adConfig } from "@/lib/ad-config";
 import { JsonLd } from "@/components/json-ld";
-import { getLandingSiteUrl } from "@/lib/site";
+import { getRequestSiteUrl } from "@/lib/site";
 
 import "./globals.css";
 
-const siteUrl = getLandingSiteUrl();
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
 const title = "StoryBuzz | Dating & Romance Stories for Adults";
 const description =
   "Dating, romance and relationship stories for adults.";
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: title,
-    template: "%s | StoryBuzz",
-  },
-  applicationName: "StoryBuzz",
-  authors: [{ name: "StoryBuzz Team" }],
-  creator: "StoryBuzz",
-  description,
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true },
-  },
-  icons: {
-    icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
-    shortcut: "/icon.svg",
-    apple: "/icon.svg",
-  },
-  openGraph: {
-    title,
+export async function generateMetadata(): Promise<Metadata> {
+  const siteUrl = await getRequestSiteUrl();
+  return {
+    metadataBase: new URL(siteUrl),
+    title: {
+      default: title,
+      template: "%s | StoryBuzz",
+    },
+    applicationName: "StoryBuzz",
+    authors: [{ name: "StoryBuzz Team" }],
+    creator: "StoryBuzz",
     description,
-    type: "website",
-    url: "/",
-    siteName: "StoryBuzz",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-  },
-  category: "entertainment",
-  ...(googleVerification
-    ? { verification: { google: googleVerification } }
-    : {}),
-};
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: { index: true, follow: true },
+    },
+    icons: {
+      icon: [{ url: "/icon.svg", type: "image/svg+xml" }],
+      shortcut: "/icon.svg",
+      apple: "/icon.svg",
+    },
+    openGraph: {
+      title,
+      description,
+      type: "website",
+      url: "/",
+      siteName: "StoryBuzz",
+      locale: "en_US",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+    category: "entertainment",
+    ...(googleVerification
+      ? { verification: { google: googleVerification } }
+      : {}),
+  };
+}
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const siteUrl = await getRequestSiteUrl();
 
   return (
     <html
@@ -60,13 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className="h-full"
     >
       <body className="min-h-full flex flex-col">
-        {/* Popunder: parser-inserted script at body start, exactly as
-            Adsterra supplies it, executes immediately. */}
-        <script
-          data-cfasync="false"
-          src={adConfig.popunder.src}
-        />
-        <JsonLd />
+        <JsonLd siteUrl={siteUrl} />
         {children}
         {/* Social Bar: parser-inserted before body end, as supplied. */}
         <script

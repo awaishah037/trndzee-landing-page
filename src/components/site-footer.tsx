@@ -5,6 +5,7 @@ const legalLinks = [
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy" },
   { href: "/terms", label: "Terms" },
+  { href: "/adults-only", label: "Adults Only" },
 ] as const;
 
 type SiteFooterProps = {

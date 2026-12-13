@@ -16,9 +16,6 @@ export function ArticleCard({ article }: { article: Article }) {
           loading="lazy"
           className="w-full"
         />
-        {article.adult ? (
-          <p className="mt-2 text-sm font-bold text-red-700">18+ ADULTS ONLY</p>
-        ) : null}
         <h2 className="mt-1 text-xl font-bold leading-snug">{article.title}</h2>
       </Link>
     </article>

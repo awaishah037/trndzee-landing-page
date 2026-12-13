@@ -7,7 +7,7 @@ import { adConfig, type AdSlotName } from "@/lib/ad-config";
  * parser insertion / document.write. CSP allows inline atOptions.
  */
 export function AdSlot({ slot }: { slot: AdSlotName }) {
-  if (slot === "popunder" || slot === "socialBar") return null;
+  if (slot === "socialBar") return null;
 
   if (slot === "nativeBanner") {
     if (!adConfig.nativeBanner.enabled) return null;

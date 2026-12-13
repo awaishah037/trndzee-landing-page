@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AdSlot } from "@/components/ad-slot";
@@ -10,7 +11,7 @@ import {
   categories,
   categoryBySlug,
 } from "@/lib/articles";
-import { CANONICAL_LANDING_SITE_URL } from "@/lib/site";
+import { getRequestSiteUrl } from "@/lib/site";
 
 type CategoryPageProps = {
   params: Promise<{ category: string }>;
@@ -29,7 +30,7 @@ export async function generateMetadata({
     return { title: "Category not found" };
   }
 
-  const url = `${CANONICAL_LANDING_SITE_URL}/category/${found.slug}`;
+  const url = `${await getRequestSiteUrl()}/category/${found.slug}`;
   return {
     title: found.name,
     description: `${found.blurb} Read ${found.name} stories on StoryBuzz.`,
@@ -65,9 +66,10 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
       <main className="mx-auto w-full max-w-2xl px-4">
         <h1 className="mt-4 text-2xl font-bold">{found.name}</h1>
         {found.slug === "dating" ? (
-          <p className="mt-2 font-bold text-red-700">
-            18+ ADULTS ONLY — dating, romance and intimacy stories for
-            grown-ups. No explicit content.
+          <p className="mt-2 text-sm text-neutral-600">
+            Dating, romance and intimacy stories for adults. No explicit
+            content.{" "}
+            <Link href="/adults-only">Adults-only notice</Link>.
           </p>
         ) : null}
         <AdSlot slot="banner728x90" />

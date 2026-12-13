@@ -6,30 +6,33 @@ import { ArticleCard } from "@/components/article-card";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { articles } from "@/lib/articles";
-import { CANONICAL_LANDING_SITE_URL } from "@/lib/site";
+import { getRequestSiteUrl } from "@/lib/site";
 
 const title = "StoryBuzz | Dating & Romance Stories for Adults";
 const description =
   "Dating, romance and relationship stories for adults — fresh reads every day on StoryBuzz.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: `${CANONICAL_LANDING_SITE_URL}/` },
-  openGraph: {
+export async function generateMetadata(): Promise<Metadata> {
+  const siteUrl = await getRequestSiteUrl();
+  return {
     title,
     description,
-    url: `${CANONICAL_LANDING_SITE_URL}/`,
-    type: "website",
-    siteName: "StoryBuzz",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title,
-    description,
-  },
-};
+    alternates: { canonical: `${siteUrl}/` },
+    openGraph: {
+      title,
+      description,
+      url: `${siteUrl}/`,
+      type: "website",
+      siteName: "StoryBuzz",
+      locale: "en_US",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+    },
+  };
+}
 
 export default function HomePage() {
   const dating = articles.filter((a) => a.category === "Dating 18+");

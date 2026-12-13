@@ -2,25 +2,27 @@ import { getLandingSiteUrl } from "@/lib/site";
 
 type JsonLdProps = {
   nonce?: string;
+  /** Host actually serving the request; falls back to canonical origin. */
+  siteUrl?: string;
 };
 
-export function JsonLd({ nonce }: JsonLdProps) {
-  const siteUrl = getLandingSiteUrl();
+export function JsonLd({ nonce, siteUrl }: JsonLdProps) {
+  const url = siteUrl ?? getLandingSiteUrl();
   const payload = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebSite",
         name: "StoryBuzz",
-        url: siteUrl,
+        url,
         description:
           "StoryBuzz publishes curious stories, entertainment explainers, lifestyle ideas, and viral facts worth sharing.",
       },
       {
         "@type": "Organization",
         name: "StoryBuzz",
-        url: siteUrl,
-        logo: `${siteUrl}/icon.svg`,
+        url,
+        logo: `${url}/icon.svg`,
       },
     ],
   };

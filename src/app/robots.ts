@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
 
-import { CANONICAL_LANDING_SITE_URL } from "@/lib/site";
+import { getRequestSiteUrl } from "@/lib/site";
 
-export default function robots(): MetadataRoute.Robots {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const siteUrl = await getRequestSiteUrl();
   return {
     rules: [
       {
@@ -11,7 +12,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/admin/"],
       },
     ],
-    sitemap: `${CANONICAL_LANDING_SITE_URL}/sitemap.xml`,
-    host: CANONICAL_LANDING_SITE_URL,
+    sitemap: `${siteUrl}/sitemap.xml`,
+    host: siteUrl,
   };
 }
