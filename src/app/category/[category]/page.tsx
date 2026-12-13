@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { AdSlot } from "@/components/ad-slot";
-import { ArticleCard } from "@/components/article-card";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import {
@@ -57,20 +56,32 @@ export default async function CategoryPage({ params }: CategoryPageProps) {
     notFound();
   }
 
-  const items = articlesByCategory(found.name);
+  const items = [...articlesByCategory(found.name)].sort(
+    (a, b) =>
+      b.publishedAt.localeCompare(a.publishedAt) ||
+      a.title.localeCompare(b.title),
+  );
 
   return (
     <div>
       <SiteHeader active={found.slug} />
-      <main className="mx-auto w-full max-w-2xl px-4">
+      <main className="mx-auto w-full max-w-2xl px-4 py-4">
         <h1 className="mt-4 text-2xl font-bold">{found.name}</h1>
-        <AdSlot slot="banner728x90" />
-        {items.map((article) => (
-          <ArticleCard key={article.slug} article={article} />
-        ))}
-        <AdSlot slot="nativeBanner" />
-        <AdSlot slot="banner468x60" />
-        <AdSlot slot="banner320x50" />
+        <ul>
+          {items.map((article) => (
+            <li
+              key={article.slug}
+              className="border-b border-neutral-200 py-3"
+            >
+              <Link
+                href={`/story/${article.slug}`}
+                className="text-black no-underline hover:underline"
+              >
+                {article.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
       </main>
       <SiteFooter />
     </div>

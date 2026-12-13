@@ -8,13 +8,6 @@ type SiteHeaderProps = {
   watchHref?: string;
 };
 
-const legalLinks = [
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-  { href: "/privacy", label: "Privacy" },
-  { href: "/terms", label: "Terms" },
-] as const;
-
 export function SiteHeader({ active }: SiteHeaderProps) {
   const linkClass = (isActive: boolean) =>
     isActive ? "font-bold text-black" : "text-neutral-700";
@@ -28,16 +21,10 @@ export function SiteHeader({ active }: SiteHeaderProps) {
         >
           StoryBuzz
         </Link>
-        <p className="mt-1 text-sm text-neutral-500">
-          Stories worth your scroll — fresh reads every day
-        </p>
         <nav
           aria-label="Site"
           className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm"
         >
-          <Link href="/" className={linkClass(active === "home")}>
-            Home
-          </Link>
           {categories.map((c) => (
             <Link
               key={c.slug}
@@ -45,18 +32,6 @@ export function SiteHeader({ active }: SiteHeaderProps) {
               className={linkClass(active === c.slug)}
             >
               {c.name}
-            </Link>
-          ))}
-          <span aria-hidden="true" className="text-neutral-300">
-            |
-          </span>
-          {legalLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={linkClass(active === link.href)}
-            >
-              {link.label}
             </Link>
           ))}
         </nav>
