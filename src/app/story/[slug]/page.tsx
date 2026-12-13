@@ -26,7 +26,9 @@ export async function generateMetadata({
     return { title: "Story not found" };
   }
 
-  const url = `${await getRequestSiteUrl()}/story/${article.slug}`;
+  const siteUrl = await getRequestSiteUrl();
+  const url = `${siteUrl}/story/${article.slug}`;
+  const ogImage = article.ogImage ? `${siteUrl}${article.ogImage}` : undefined;
 
   return {
     title: article.title,
@@ -43,11 +45,15 @@ export async function generateMetadata({
       publishedTime: article.publishedAt,
       authors: [article.author],
       section: article.category,
+      ...(ogImage
+        ? { images: [{ url: ogImage, width: 720, height: 834, type: "image/jpeg" }] }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",
       title: article.title,
       description: article.excerpt,
+      ...(ogImage ? { images: [ogImage] } : {}),
     },
   };
 }

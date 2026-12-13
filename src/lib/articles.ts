@@ -19,6 +19,7 @@ export type Article = {
   readMinutes: number;
   gradient: string;
   emoji: string;
+  ogImage?: string;
   health?: boolean;
   body: string[];
 };
@@ -270,6 +271,7 @@ export const articles: Article[] = [
   },
   {
     slug: "elderly-woman-runway-swimwear-confidence",
+    ogImage: "/runway-confidence.jpg",
     title: "Elderly Woman Walks the Runway in Swimwear — and Her Confidence Stuns the Audience",
     excerpt: "She held her young escort's hand, smiled at the crowd, and walked the runway like she owned it. The audience could not look away.",
     category: "Viral",
