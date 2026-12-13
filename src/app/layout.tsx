@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 
-import { adConfig } from "@/lib/ad-config";
 import { JsonLd } from "@/components/json-ld";
 import { getRequestSiteUrl } from "@/lib/site";
 
@@ -65,11 +64,6 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <JsonLd siteUrl={siteUrl} />
         {children}
-        {/* Social Bar: parser-inserted before body end, as supplied. */}
-        <script
-          data-cfasync="false"
-          src={adConfig.socialBar.src}
-        />
       </body>
     </html>
   );

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AdSlot } from "@/components/ad-slot";
+import { adConfig } from "@/lib/ad-config";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { articles, getArticle, relatedArticles } from "@/lib/articles";
@@ -135,6 +136,9 @@ export default async function StoryPage({ params }: StoryPageProps) {
       <div className="flex justify-center bg-white">
         <AdSlot slot="banner320x50" />
       </div>
+
+      {/* Social Bar lives only on article pages — no ads on the homepage. */}
+      <script data-cfasync="false" src={adConfig.socialBar.src} />
 
       <SiteFooter />
     </div>
