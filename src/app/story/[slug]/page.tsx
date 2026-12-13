@@ -6,7 +6,6 @@ import { AdSlot } from "@/components/ad-slot";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { articles, getArticle, relatedArticles } from "@/lib/articles";
-import { articleImage } from "@/lib/article-images";
 import { getRequestSiteUrl } from "@/lib/site";
 
 type StoryPageProps = {
@@ -27,7 +26,6 @@ export async function generateMetadata({
   }
 
   const url = `${await getRequestSiteUrl()}/story/${article.slug}`;
-  const image = articleImage(article.slug);
 
   return {
     title: article.title,
@@ -44,13 +42,11 @@ export async function generateMetadata({
       publishedTime: article.publishedAt,
       authors: [article.author],
       section: article.category,
-      images: [{ url: image, width: 1200, height: 675, alt: article.title }],
     },
     twitter: {
       card: "summary_large_image",
       title: article.title,
       description: article.excerpt,
-      images: [image],
     },
   };
 }
@@ -81,15 +77,6 @@ export default async function StoryPage({ params }: StoryPageProps) {
         <div className="xl:grid xl:grid-cols-[minmax(0,42rem)_160px] xl:justify-center xl:gap-8">
           <article className="py-4">
             <h1 className="text-3xl font-bold leading-tight">{article.title}</h1>
-
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={articleImage(article.slug)}
-              alt=""
-              width={1200}
-              height={675}
-              className="mt-4 w-full"
-            />
 
             <AdSlot slot="banner728x90" />
 
