@@ -8,9 +8,9 @@ import "./globals.css";
 
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
 
-const title = "StoryBuzz | Dating & Romance Stories for Adults";
+const title = "StoryBuzz | Dating & Romance Stories";
 const description =
-  "Dating, romance and relationship stories for adults.";
+  "Dating, romance and relationship stories.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = await getRequestSiteUrl();

@@ -8,9 +8,9 @@ import { SiteHeader } from "@/components/site-header";
 import { articles } from "@/lib/articles";
 import { getRequestSiteUrl } from "@/lib/site";
 
-const title = "StoryBuzz | Dating & Romance Stories for Adults";
+const title = "StoryBuzz | Dating & Romance Stories";
 const description =
-  "Dating, romance and relationship stories for adults — fresh reads every day on StoryBuzz.";
+  "Dating, romance and relationship stories — fresh reads every day on StoryBuzz.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = await getRequestSiteUrl();
@@ -35,8 +35,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default function HomePage() {
-  const dating = articles.filter((a) => a.category === "Dating 18+");
-  const rest = articles.filter((a) => a.category !== "Dating 18+");
+  const dating = articles.filter((a) => a.category === "Relationships");
+  const rest = articles.filter((a) => a.category !== "Relationships");
   const mixed: typeof articles = [];
   rest.forEach((a, i) => {
     mixed.push(a);

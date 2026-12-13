@@ -1,5 +1,8 @@
 /**
- * Adsterra ad units for dating.trendzee.info (Adult ON, category Social).
+ * Adsterra ad units for dating.trendzee.info (category Social).
+ * NOTE: these units were created with Adult ads ON in Adsterra and that
+ * flag is locked per unit — switching to non-adult ads needs new units
+ * created in the Adsterra panel. Banners/native/social kept as-is.
  * Placement: parser-inserted exact codes directly in page DOM, no
  * frame wrapping by our code (Adsterra support rule).
  */
