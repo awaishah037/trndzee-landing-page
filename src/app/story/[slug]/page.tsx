@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { AdSlot } from "@/components/ad-slot";
-import { adConfig } from "@/lib/ad-config";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { articles, getArticle, relatedArticles } from "@/lib/articles";
@@ -81,52 +80,38 @@ export default async function StoryPage({ params }: StoryPageProps) {
     <div>
       <SiteHeader />
       <main className="mx-auto w-full max-w-2xl px-4 pb-16">
-        <div className="xl:grid xl:grid-cols-[minmax(0,42rem)_160px] xl:justify-center xl:gap-8">
-          <article className="py-4">
-            <h1 className="text-3xl font-bold leading-tight">{article.title}</h1>
+        <article className="py-4">
+          <h1 className="text-3xl font-bold leading-tight">{article.title}</h1>
 
-            <AdSlot slot="banner728x90" />
+          <div className="mt-4 space-y-4 text-[17px] leading-8">
+            {firstPart.map((paragraph) => (
+              <BodyBlock key={paragraph.slice(0, 40)} text={paragraph} />
+            ))}
+          </div>
 
-            <div className="mt-4 space-y-4 text-[17px] leading-8">
-              {firstPart.map((paragraph) => (
-                <BodyBlock key={paragraph.slice(0, 40)} text={paragraph} />
-              ))}
-            </div>
+          <div className="space-y-4 text-[17px] leading-8">
+            {secondPart.map((paragraph) => (
+              <BodyBlock key={paragraph.slice(0, 40)} text={paragraph} />
+            ))}
+          </div>
 
-            <AdSlot slot="nativeBanner" />
+          {/* Single ad placement (2026-12-14, per Adsterra support):
+              one 300x250 banner per article page, same banner on every
+              article. No other banners, no native, no Social Bar. */}
+          <AdSlot slot="banner300x250" />
 
-            <div className="space-y-4 text-[17px] leading-8">
-              {secondPart.map((paragraph) => (
-                <BodyBlock key={paragraph.slice(0, 40)} text={paragraph} />
-              ))}
-            </div>
+          <div className="space-y-4 text-[17px] leading-8">
+            {restPart.map((paragraph) => (
+              <BodyBlock key={paragraph.slice(0, 40)} text={paragraph} />
+            ))}
+          </div>
 
-            <AdSlot slot="banner300x250" />
-
-            <div className="space-y-4 text-[17px] leading-8">
-              {restPart.map((paragraph) => (
-                <BodyBlock key={paragraph.slice(0, 40)} text={paragraph} />
-              ))}
-            </div>
-
-            {article.health ? (
-              <p className="mt-6 text-sm">
-                This article is general information, not medical advice.
-              </p>
-            ) : null}
-
-            <AdSlot slot="banner468x60" />
-          </article>
-
-          <aside aria-label="Advertisement" className="block">
-            <div className="py-4">
-              <AdSlot slot="banner160x600" />
-              <div className="sticky top-4 mt-4">
-                <AdSlot slot="banner160x300" />
-              </div>
-            </div>
-          </aside>
-        </div>
+          {article.health ? (
+            <p className="mt-6 text-sm">
+              This article is general information, not medical advice.
+            </p>
+          ) : null}
+        </article>
 
         <hr />
         <h2 className="mt-4 text-xl font-bold">More Stories</h2>
@@ -138,13 +123,6 @@ export default async function StoryPage({ params }: StoryPageProps) {
           ))}
         </ul>
       </main>
-
-      <div className="flex justify-center bg-white">
-        <AdSlot slot="banner320x50" />
-      </div>
-
-      {/* Social Bar lives only on article pages — no ads on the homepage. */}
-      <script data-cfasync="false" src={adConfig.socialBar.src} />
 
       <SiteFooter />
     </div>
