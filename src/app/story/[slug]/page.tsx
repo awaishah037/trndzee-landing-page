@@ -83,6 +83,14 @@ export default async function StoryPage({ params }: StoryPageProps) {
         <article className="py-4">
           <h1 className="text-3xl font-bold leading-tight">{article.title}</h1>
 
+          {/* Single ad placement (2026-12-14, per Adsterra support):
+              one 300x250 banner per article page, same banner on every
+              article. No other banners, no native, no Social Bar.
+              2026-12-15: moved to the top — directly under the title,
+              before any body text — so it is visible on open without
+              scrolling (was mid-article after 6 paragraphs, below fold). */}
+          <AdSlot slot="banner300x250" />
+
           <div className="mt-4 space-y-4 text-[17px] leading-8">
             {firstPart.map((paragraph) => (
               <BodyBlock key={paragraph.slice(0, 40)} text={paragraph} />
@@ -94,11 +102,6 @@ export default async function StoryPage({ params }: StoryPageProps) {
               <BodyBlock key={paragraph.slice(0, 40)} text={paragraph} />
             ))}
           </div>
-
-          {/* Single ad placement (2026-12-14, per Adsterra support):
-              one 300x250 banner per article page, same banner on every
-              article. No other banners, no native, no Social Bar. */}
-          <AdSlot slot="banner300x250" />
 
           <div className="space-y-4 text-[17px] leading-8">
             {restPart.map((paragraph) => (
