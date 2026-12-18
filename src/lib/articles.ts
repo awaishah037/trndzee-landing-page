@@ -492,6 +492,44 @@ export const articles: Article[] = [
       "A final note: this story is entirely fictional. Thomas, his father, Mrs. Alvarez, and the harbour are invented characters and places created for entertainment. This story is not based on a real person, a real event, or a real medical situation, and it offers no advice of any kind."
     ]
   },
+{
+  slug: "stray-dog-followed-her-home-old-barn",
+  title: "She Went Back to Her Family's Old Barn — and a Stray Dog Followed Her Home",
+  excerpt: "The barn had been empty for years. She went back to clear it out, and by sunset a stray dog with muddy paws had decided she was his person.",
+  category: "Viral",
+  author: "StoryBuzz Team",
+  publishedAt: "2026-12-18",
+  readMinutes: 7,
+  gradient: "from-amber-600 to-yellow-900",
+  emoji: "🐕",
+  body: [
+    "A note before you read: this is a work of fiction, written for entertainment. The people, the dog, and the town in this story are all invented. Any resemblance to real people is coincidence.",
+    "## The Barn Door",
+    "The barn at the end of Miller's Lane had been empty for six years. Its red paint had faded to a soft, dusty pink, one door hung slightly crooked on its hinges, and swallows nested in the rafters every spring. Most people in the town of Willow Creek drove past it without a second look. On a clear morning in December, a woman named Anna Keller parked her truck beside it, took a deep breath, and pulled the old door open for the first time since her grandfather had died.",
+    "She had come to clear it out. The family farm had been sold, the house was already empty, and the barn was the last building left to sort through. Inside were her grandfather's tools, hung in neat rows on the wall; a wooden workbench worn smooth by decades of use; and boxes of things nobody had touched in years — old harnesses, a rusted lantern, and a tin of nails that had gone brown with age.",
+    "Anna worked slowly, sorting what to keep and what to let go. She found a small wooden horse her grandfather had carved for her when she was seven, and she set it carefully aside. She found his old flannel shirts, folded and put away as if he might come back for them. And in the corner, behind a stack of feed sacks, she found a blanket, folded into a rough nest — and the blanket was warm.",
+    "## The Stray",
+    "Anna stepped back, startled. Then she heard it: a soft, hopeful sound from the shadows, half whine and half sigh. A dog stepped out into the light — a medium-sized dog with a rust-coloured coat, one floppy ear, and muddy paws. He was thin, his ribs showed under his fur, and he looked at her with the cautious, hopeful expression of an animal that had been let down before and was trying, very hard, to believe this time would be different.",
+    "\"Hello,\" Anna said quietly. \"Where did you come from?\"",
+    "The dog wagged his tail, just once, as if he was not quite sure he was allowed to. Anna crouched down, held out her hand, and let him come to her. He sniffed her fingers, then pressed his head gently against her palm, and stayed there, as if her hand was the warmest thing he had felt in weeks.",
+    "Anna had not planned to get a dog. She lived in a small flat in the city, worked long hours at a school, and had told herself for years that a dog would not fit her life. But the dog had other ideas. When she went back to the truck for a bottle of water, he followed her. When she poured water into an old tin bowl, he drank it all, then sat down beside her and looked up at her as if to say: well, what now?",
+    "## A Name",
+    "She asked around the town. Nobody knew the dog. The woman at the corner shop said she had seen him near the fields for a week or so, always alone. The man at the petrol station said he had tried to give him a sandwich once, and the dog had taken it gently and eaten it in three bites, then sat and waited, politely, in case there was more.",
+    "Anna took him to the vet the next morning. He had no collar, no chip, and no owner anyone could find. The vet said he was about two years old, healthy apart from being hungry and tired, and that he had the kind of calm, gentle nature that made him easy to love. \"He has chosen you,\" the vet said, smiling. \"Dogs do that sometimes.\"",
+    "On the drive back, Anna looked at the dog sitting in the passenger seat, his head out of the window, his ears flapping in the wind, and she laughed for the first time in weeks. \"You need a name,\" she said. \"What about Barnaby? You were found in a barn, after all.\" The dog wagged his tail and barked once, as if he agreed. Barnaby it was.",
+    "## Learning Each Other",
+    "The first weeks were a lesson in patience, on both sides. Barnaby had to learn that the flat was his home, that the food bowl would be filled every morning, and that nobody was going to leave him behind. Anna had to learn that a dog needs walks in the rain, that muddy paws are part of the bargain, and that a cold nose pressed against her hand at six in the morning means it is time to get up, whether she is ready or not.",
+    "She taught him to sit, to stay, and to come when called. He taught her to slow down. On Saturday mornings they walked to the park, where Barnaby made friends with every dog he met and every child who would throw a ball for him. On Sunday evenings they sat together on the sofa, Barnaby's head on her lap, while Anna read the book she had been meaning to finish for months.",
+    "Her neighbours noticed the change. The woman upstairs said Anna smiled more now. The man downstairs said the hallway smelled faintly of dog, but in a good way. Anna's mother, who had worried about her daughter living alone in the city, came to visit and found Barnaby asleep on Anna's feet. \"Well,\" her mother said, \"he seems to have sorted you out.\"",
+    "## Back to the Barn",
+    "Six months later, Anna drove back to Willow Creek with Barnaby in the passenger seat. The barn was still there, its paint still faded, its door still crooked — but it did not feel empty anymore. She opened the door, and Barnaby ran inside, sniffing every corner, as if he was checking that the place where they had met was still the same.",
+    "Anna had brought the small wooden horse her grandfather had carved, and she set it on the workbench where it belonged. She had brought a new blanket, too, and she laid it in the corner where she had found the old one. Barnaby sniffed it, circled twice, and lay down on it with a happy sigh, as if he remembered.",
+    "She sat on an old hay bale beside him, and for a while they just stayed there, quiet, in the warm afternoon light coming through the barn door. She thought about her grandfather, who had loved that barn and everything in it, and about the morning she had come to clear it out and found something she had not been looking for at all.",
+    "\"You followed me home,\" she said to Barnaby, scratching behind his floppy ear. \"Or maybe I followed you.\" Barnaby thumped his tail against the blanket, and outside, the swallows circled over the fields, getting ready for spring.",
+    "A final note: this story is entirely fictional. Anna, Barnaby, and the town of Willow Creek are invented characters and places created for entertainment. This story is not based on a real person, a real event, or a real medical situation, and it offers no advice of any kind.",
+  ],
+},
+
 ];
 export function getArticle(slug: string): Article | undefined {
   return articles.find((a) => a.slug === slug);
