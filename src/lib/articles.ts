@@ -529,7 +529,6 @@ export const articles: Article[] = [
     "A final note: this story is entirely fictional. Anna, Barnaby, and the town of Willow Creek are invented characters and places created for entertainment. This story is not based on a real person, a real event, or a real medical situation, and it offers no advice of any kind.",
   ],
 },
-,
 {
   slug: "large-insect-garden-shed-town-gathered",
   title: "He Found a Giant Insect in His Garden Shed — and the Whole Town Gathered to See It",
