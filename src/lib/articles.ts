@@ -529,7 +529,49 @@ export const articles: Article[] = [
     "A final note: this story is entirely fictional. Anna, Barnaby, and the town of Willow Creek are invented characters and places created for entertainment. This story is not based on a real person, a real event, or a real medical situation, and it offers no advice of any kind.",
   ],
 },
-
+,
+{
+  slug: "large-insect-garden-shed-town-gathered",
+  title: "He Found a Giant Insect in His Garden Shed — and the Whole Town Gathered to See It",
+  excerpt: "It was longer than his hand, dark brown, and moving slowly across the shed floor. By noon, half the street had come to look — and one calm naturalist knew exactly what to do.",
+  category: "Viral",
+  author: "StoryBuzz Team",
+  publishedAt: "2026-12-19",
+  readMinutes: 7,
+  gradient: "from-amber-600 to-stone-900",
+  emoji: "🪲",
+  body: [
+    "A note before you read: this is a work of fiction, written for entertainment. The people, the insect, and the town in this story are all invented. Any resemblance to real people is coincidence.",
+    "## The Shed Door",
+    "Daniel Hart was fifty-four, a retired gardener, and he had opened the door of his garden shed a thousand times. The shed stood at the bottom of his garden in the small town of Alderbrook, its green paint faded by the sun, its roof patched twice, its shelves full of the ordinary tools of a working life: a spade with a worn handle, a tin of nails, a coil of twine, and a watering can that leaked at the seam.",
+    "On a clear morning in December, Daniel went down to the shed to fetch the spade. He wanted to dig over the vegetable bed before the frost came. He lifted the latch, pulled the door open, and stopped. Something was moving slowly across the shed floor, in the patch of light between the spade and the old flowerpots.",
+    "It was an insect, and it was larger than any insect Daniel had ever seen in a garden. It was longer than his hand, dark brown, with a long body made of many small segments and a pair of fine antennae that moved gently as it walked. It did not hurry. It did not hide. It crossed the floor at a slow, steady pace, as if it owned the shed and was in no rush to prove it.",
+    "Daniel did not touch it. He did not shout. He stood very still in the doorway, the way his father had taught him to stand when he found something in the garden he did not understand, and he watched it for a full minute. Then he closed the shed door softly, walked back up the garden path, and called his neighbour.",
+    "\"Margaret,\" he said, \"come and look at this. And bring your glasses.\"",
+    "## The Street Comes to Look",
+    "Margaret Ellis was seventy, and she had lived next door to Daniel for thirty years. She had seen his garden through droughts and floods, through good summers and bad ones, and she thought she had seen everything a garden in Alderbrook could grow. She put on her glasses, walked down to the shed, and looked through the doorway.",
+    "\"Well,\" she said after a long pause. \"That is the biggest insect I have ever seen.\"",
+    "She said it the way she said everything: calmly, and as if she had already decided what to do next. What she decided was to tell her husband. Her husband told the man across the road. The man across the road told the postman, who was passing with his bag. By eleven o'clock, half the street had gathered in Daniel's garden, standing in a careful half-circle around the shed, talking in low voices and taking turns to peer through the doorway.",
+    "Nobody tried to catch it. Nobody tried to frighten it. The children stood on tiptoe at the back, asking questions in whispers. The adults answered with the kind of confident guesses people give when they have no idea at all: it had come from the woods, it had come in a delivery of plants, it had been hiding in the shed for years and had only just grown big enough to notice.",
+    "Daniel stood by the door with a cup of tea going cold in his hand, answering the same question over and over. \"No, I did not touch it. Yes, it is still in there. No, I do not know what it is.\" He had kept the same small garden for thirty years, and he had never once felt like a stranger in it. That morning, standing in his own garden with a crowd of neighbours behind him, he felt like a guest.",
+    "## The Naturalist",
+    "It was Margaret who thought of calling the naturalist. Her niece worked at the small nature centre on the edge of town, and the niece knew a woman named Dr. Priya Raman, who had spent twenty years studying the insects and small creatures of the county. Dr. Raman arrived just after noon, carrying a notebook, a small glass jar with air holes in the lid, and a pair of soft gloves.",
+    "She did not rush. She stood in the doorway for a long time, watching the insect the way Daniel had watched it that morning: quietly, and without touching anything. Then she crouched down, looked at it from a little closer, and smiled.",
+    "\"It is a harmless one,\" she said, turning to the crowd. \"It is a kind of large garden centipede. The kind that lives under logs and stones, eats slugs and other small garden pests, and wants nothing to do with people. This one is simply bigger than most. That happens sometimes, when a creature finds a warm, quiet place with plenty to eat — and your shed, Mr. Hart, is a very warm, very quiet place.\"",
+    "A murmur went around the garden, half relief and half disappointment, the way a crowd sounds when a mystery turns out to have a simple answer. Dr. Raman answered every question patiently. No, it was not dangerous. No, it would not hurt the garden. Yes, it had probably been living in the shed for months, coming out at night, doing its quiet work among the flowerpots while everyone slept.",
+    "\"It is not a pet, and it is not a pest,\" she said. \"It is a neighbour. And like any neighbour, it would be happier somewhere with more room.\"",
+    "## The Release",
+    "The release took less time than the morning of talking about it. Dr. Raman put on her gloves, lifted the insect gently into the glass jar with a soft brush, and carried it to the edge of the woods at the end of the lane, where the ground was thick with fallen leaves and old logs. Daniel walked with her. So did Margaret, and so did the children, who had been promised they could watch from a safe distance.",
+    "At the edge of the woods, Dr. Raman set the jar down on its side among the leaves and stepped back. For a moment, nothing happened. Then the insect walked slowly out of the jar, across the leaves, and under the edge of a fallen log, its antennae moving gently as it went. The children clapped. Daniel laughed, and then he looked a little embarrassed about laughing, which made everyone laugh a little more.",
+    "\"Thank you for not frightening it,\" Dr. Raman said to Daniel. \"Most people would have reached for a shoe. You reached for the telephone. That is the difference between a garden and a good garden.\"",
+    "Daniel looked at the log where the insect had gone, and then back at his shed, which suddenly looked ordinary again: green paint, patched roof, a spade with a worn handle, and a watering can that leaked at the seam. He felt, all at once, like the owner of his garden again — and a little proud of it, too.",
+    "## After the Visit",
+    "The shed is an ordinary shed again now, and Daniel keeps it tidier than he used to, because he likes the idea that a creature might be living quietly under the floorboards, doing its work among the flowerpots. He leaves a small pile of leaves in the corner of the garden, and a flat stone near the fence, because Dr. Raman said that is the kind of place a large garden insect likes best.",
+    "The neighbours still talk about that morning, the way small towns talk about anything unusual: with a little exaggeration, a little laughter, and a great deal of pride. The postman tells the story at every house on his round. The children tell it at school, and their version grows a little bigger every time, the way children's stories do.",
+    "And Daniel, who has gardened for thirty years and thought he had seen everything a garden could hold, has a new answer ready for anyone who asks what the strangest thing he has ever found in his shed was. \"A neighbour,\" he says. \"A very large, very quiet neighbour. And I am glad I stopped to look before I did anything else.\"",
+    "A final note: this story is entirely fictional. Daniel, Margaret, Dr. Raman, and the town of Alderbrook are invented characters and places created for entertainment. This story is not based on a real person, a real event, or a real medical situation, and it offers no advice of any kind."
+  ]
+}
 ];
 export function getArticle(slug: string): Article | undefined {
   return articles.find((a) => a.slug === slug);
