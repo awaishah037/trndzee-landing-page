@@ -570,6 +570,51 @@ export const articles: Article[] = [
     "And Daniel, who has gardened for thirty years and thought he had seen everything a garden could hold, has a new answer ready for anyone who asks what the strangest thing he has ever found in his shed was. \"A neighbour,\" he says. \"A very large, very quiet neighbour. And I am glad I stopped to look before I did anything else.\"",
     "A final note: this story is entirely fictional. Daniel, Margaret, Dr. Raman, and the town of Alderbrook are invented characters and places created for entertainment. This story is not based on a real person, a real event, or a real medical situation, and it offers no advice of any kind."
   ]
+},
+{
+  slug: "red-dress-window-morning-plant-shop",
+  title: "She Put On the Red Dress She Had Kept for Years — and Reopened Her Mother's Little Plant Shop",
+  excerpt: "The red dress had waited in a drawer for six years. On a bright December morning, Clara sat by her apartment window, looked out at the city, and decided the little plant shop on Willow Lane would open again.",
+  category: "Viral",
+  author: "StoryBuzz Team",
+  publishedAt: "2026-12-23",
+  readMinutes: 7,
+  gradient: "from-red-700 to-stone-900",
+  emoji: "🌿",
+  body: [
+    "A note before you read: this is a work of fiction, written for entertainment. The people, the plant shop, and the town in this story are all invented. Any resemblance to real people is coincidence.",
+    "## The Dress in the Drawer",
+    "For six years, the red dress had waited in the bottom drawer of Clara Bennett's bedroom chest. It was a simple dress, the colour of winter berries, with thin straps and a soft, smooth fabric that caught the light when it moved. Clara had bought it in a small shop on a seaside holiday, on a day when the sun had been warm and the sea flat and blue, and she had planned to wear it to a dinner that never happened. Life had filled up with other things after that — work, and rent, and her mother's illness — and the dress had stayed folded in the drawer, neat and patient, like a letter never sent.",
+    "Clara was fifty-eight, and she lived in a bright apartment on the eighth floor of a plain brick building, with tall windows that looked out over the city. On a clear morning in December, the light came through those windows in a wide, clean band and fell across the pale rug, the low white sofa, and the row of green plants she kept on the sill. A candle burned on the side table, its flame small and steady. Outside, the towers of the city stood sharp against a pale blue sky, and the trees in the park below were still green, holding their leaves late into the winter.",
+    "She had woken early, made tea, and watered the plants one by one, the way her mother had taught her. Then she stood in front of the chest of drawers for a long time before she finally opened the bottom drawer. The dress was exactly as she remembered it. She held it up against the window light, and for a moment the whole room seemed warmer.",
+    "\"I kept you for a special day,\" she said quietly, to no one in particular. \"Perhaps today is the day.\"",
+    "## A Shop That Closed Quietly",
+    "Her mother, Rosa, had run a small plant shop on Willow Lane for thirty-one years. It was not a grand shop. It had one wide window, a green painted door, and shelves of clay pots that Rosa had collected over a lifetime. Inside, the air always smelled of damp soil and fresh leaves, and there was always a kettle on the small stove at the back, and always a chair by the window for anyone who wanted to sit and talk about their plants.",
+    "Rosa had known the name of every plant she sold, and the name of most of the people who bought them. She kept a notebook behind the counter, and in it she wrote down what each customer had bought, and when, and what she had told them about watering it. \"A plant is a promise,\" she used to say. \"You take it home, and you promise to look after it. And it promises to grow, if you keep your side of the bargain.\"",
+    "When Rosa fell ill, six years ago, the shop closed quietly. There was no grand closing sale, no sign in the window saying goodbye. Clara simply locked the green door one evening, put the key in her coat pocket, and went to the hospital. Rosa died three weeks later, and Clara kept the key, and the shop, and the notebook, and told herself she would decide what to do with them when she was ready.",
+    "\"I am not a shopkeeper,\" she told her neighbour, Mrs. Adeyemi, who lived on the floor below and had known Rosa for twenty years. \"I work in an office. I answer emails. I do not know how to run a shop.\"",
+    "\"You knew how to water your mother's plants,\" Mrs. Adeyemi said. \"That is how a shop starts. The rest you learn.\"",
+    "## The Morning by the Window",
+    "That December morning, Clara put on the red dress. She did not put it on for a dinner, or for a party, or for anyone else. She put it on because it was the brightest thing she owned, and because the morning was bright, and because she was tired of waiting for a special day to arrive on its own.",
+    "She sat on the white sofa by the tall window, with her tea in her hands, and looked out at the city. The towers stood in rows, their glass catching the sun. A bus moved slowly along the road below. A man walked a small dog across the park. The plants on her sill — a fern, a trailing vine, a small potted fig — leaned very slightly towards the light, the way plants always do.",
+    "She thought about the shop on Willow Lane — the green door, the empty window, the notebook behind the counter. And then, very simply, she made a decision. She would open the shop again, on Saturdays at first, with the plants she already had at home and a few more from the nursery at the edge of town.",
+    "\"It is only a door,\" she said to the fern on the sill. \"A door can be opened.\"",
+    "## One Shelf at a Time",
+    "She started the way her mother had always started a day in the shop: by looking, not by touching. For a full week she did nothing but go to Willow Lane each morning, unlock the green door, and stand inside the empty shop, watching the light move across the floor. She wrote notes in a small notebook of her own, the same kind her mother had used. Which shelf caught the morning sun. Where the draught came in under the door.",
+    "Then she cleaned. She washed the shelves one by one, swept the floor, and washed the wide window until the street outside looked sharp and clear through it again. Mrs. Adeyemi came with a bucket and a brush, and a flask of tea, and stayed to help, because, as she put it, \"you cannot open a shop alone.\" Her brother came with a ladder and fixed the sign above the door, which had hung crooked for years.",
+    "By the second week, the shop had plants again. Clara brought the fern and the trailing vine and the small potted fig from her apartment window, and then she went to the nursery and bought more: small green ferns, trailing plants, herbs in clay pots, and a row of bright flowering plants for the window. She put her mother's notebook back on the counter, next to her own, put the kettle on the small stove, and put the chair by the window, where it had always been.",
+    "## The First Saturday",
+    "The shop opened on a Saturday morning, at nine o'clock. Clara had told nobody except her family and Mrs. Adeyemi. By half past nine, the whole street seemed to know anyway. An old customer of her mother's came in first, a woman with grey hair who had bought a fern from Rosa twenty years earlier and still had it, in a bigger pot now, on her own windowsill.",
+    "\"Your mother sold me this plant's grandmother,\" the woman said, smiling. \"I thought I would come and see if the shop was really open again.\"",
+    "A mother came in with her daughter, who was nine, and the girl asked Clara a simple question while they looked at the herbs together.",
+    "\"Why do the plants lean towards the window?\" she asked.",
+    "\"Because they are looking for the light,\" Clara said. \"That is what plants do. They find the brightest place they can, and they grow towards it.\"",
+    "By noon, the shop was full of people and the smell of damp soil and tea. Someone was always there: holding a pot, asking a question, or simply sitting in the chair by the window with a cup of tea. Clara wrote every customer's name in her notebook, the way her mother had once written them in hers.",
+    "## After the First Day",
+    "The little plant shop on Willow Lane is open again now, every Saturday, and Clara is there behind the counter, with her notebook and her kettle and her chair by the window. The red dress hangs in her wardrobe now, clean and pressed, waiting for the next bright morning.",
+    "The fern and the trailing vine and the small potted fig are back on her windowsill, leaning towards the light. The candle on the side table burns in the evenings, small and steady. And on the counter in the shop, next to her mother's notebook, there is a new notebook, in Clara's handwriting, and on its first page she has written, in her best handwriting, the line her mother taught her: \"A plant is a promise. You take it home, and you promise to look after it.\"",
+    "A final note: this story is entirely fictional. Clara, Rosa, Mrs. Adeyemi, and the town are invented characters and places created for entertainment. This story is not based on a real person, a real event, or a real medical situation, and it offers no advice of any kind."
+  ]
 }
 ];
 export function getArticle(slug: string): Article | undefined {
